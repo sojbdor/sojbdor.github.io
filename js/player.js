@@ -206,3 +206,38 @@
 
 })();
 
+/* ==================================================
+   SUKKUBE — NEWSLETTER POPUP
+   ================================================== */
+
+(function () {
+  "use strict";
+
+  document.addEventListener("DOMContentLoaded", function () {
+    const popup = document.getElementById("home-popup");
+    const closeBtn = document.querySelector(".popup-close");
+
+    if (!popup) return;
+
+    // Afficher une seule fois par session
+    if (!sessionStorage.getItem("newsletter-popup-shown")) {
+      popup.showModal();
+      sessionStorage.setItem("newsletter-popup-shown", "true");
+    }
+
+    // Fermer la pop-up
+    if (closeBtn) {
+      closeBtn.addEventListener("click", function () {
+        popup.close();
+      });
+    }
+
+    // Fermer en cliquant à l'extérieur
+    popup.addEventListener("click", function (event) {
+      if (event.target === popup) {
+        popup.close();
+      }
+    });
+  });
+})();
+
