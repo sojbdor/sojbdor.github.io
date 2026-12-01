@@ -119,7 +119,7 @@ h6 {
   font-style: italic;
   font-weight: 300;
   letter-spacing: var(--title-letter-spacing);
-  line-height: 1.4;
+  line-height: 1.3;
   text-transform: uppercase;
   color: var(--title-color);
 }
@@ -331,7 +331,6 @@ h6 {
 .menu2 h2,
 .main h2,
 .menu3 h2 {
-  line-height: 1.3;
   margin: 0 0 12px;
 }
 
