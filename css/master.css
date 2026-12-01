@@ -101,6 +101,13 @@ hr,
   margin: 18px 0;
 }
 
+/* Espacement harmonisé : quand une ligne (hr) suit un titre,
+   l'écart est réduit pour rester proche de celui de Music Works */
+h2 + hr,
+h2 + .ma-ligne {
+  margin-top: -3px;
+}
+
 /* ==========================================================
    4. TITRES UNIFIÉS
    Tous les titres : Future italique, 13px, majuscules.
