@@ -18,7 +18,34 @@
   >
 
   <link rel="stylesheet" href="../css/master.css">
+  
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const popup = document.querySelector("#home-popup");
+    const closeBtn = document.querySelector(".popup-close");
 
+    if (!popup) return;
+
+    // Afficher la pop-up une fois par session
+    if (!sessionStorage.getItem("newsletter-popup-shown")) {
+        popup.showModal();
+        sessionStorage.setItem("newsletter-popup-shown", "true");
+    }
+
+    // Fermer avec le bouton
+    closeBtn?.addEventListener("click", () => {
+        popup.close();
+    });
+
+    // Fermer en cliquant à l'extérieur
+    popup.addEventListener("click", (event) => {
+        if (event.target === popup) {
+            popup.close();
+        }
+    });
+});
+</script>
+  
   <script>
     function anti_clic() {
       alert(
