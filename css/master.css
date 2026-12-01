@@ -579,12 +579,12 @@ h6 {
   align-self: start;
 }
 
-/* Titres des albums (espacements seulement, typo unifiée) */
+/* Titres des albums (espacements harmonisés avec Music Works) */
 
 .album-page .album h2,
 .album-page .album-heading h2 {
   display: block;
-  margin: 8px 0;
+  margin: 10px 0 8px;
 }
 
 /* Descriptions */
@@ -597,7 +597,7 @@ h6 {
   overflow: visible;
   box-sizing: border-box;
   padding: 0;
-  margin: 0 0 8px;
+  margin: 0;
   color: var(--white);
   line-height: 1.55;
 }
@@ -1220,14 +1220,14 @@ body,
   margin: 0;
 }
 
-/* Espacement titre et bouton */
+/* Espacement titre et bouton (harmonisé avec Music Works) */
 
 .album-page:not(.musicworks-page) .album-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin: 8px 0 6px;
+  margin: 10px 0 8px;
 }
 
 /* Bouton + */
