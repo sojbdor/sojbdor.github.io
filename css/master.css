@@ -2,6 +2,7 @@
    SUKKUBE — MASTER CSS
    Menu commun, contenu, SoundCloud, Releases et Music Works
    ========================================================== */
+
 /* ==========================================================
    1. POLICES
    ========================================================== */
@@ -34,14 +35,11 @@
   --accent: #a64dff;
   --muted: #777;
   --line: #444;
-
   --gutter: 2.3%;
   --header-height: 60px;
-
   --font-body: "CommitMono", monospace;
   --font-h2: "Future", sans-serif;
   --font-menu: "Future", sans-serif;
-
   --title-color: #ccc;
   --title-letter-spacing: 0.08em;
 }
@@ -300,7 +298,6 @@ h6 {
   width: 100%;
   min-width: 0;
 }
-
 
 /* ==========================================================
    7. TYPOGRAPHIE DES TROIS COLONNES
@@ -5473,7 +5470,7 @@ h6 {
 .popup-close {
   position: absolute;
   top: 10px;
-  right: 15px;
+  right: 10px;
   background: transparent;
   border: none;
   color: #999;
