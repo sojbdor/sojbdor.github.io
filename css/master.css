@@ -5499,4 +5499,10 @@ h6 {
     padding: 40px 22px;
   }
 }
-
+.site-footer {
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+    font-size: 13px;
+    color: #888;
+}
