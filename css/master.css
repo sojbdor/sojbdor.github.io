@@ -5385,3 +5385,118 @@ h6 {
 
   }
 }
+
+
+/* ==========================================================
+   SUKKUBE — NEWSLETTER POPUP
+   ========================================================== */
+
+.home-popup {
+  position: fixed;
+  width: min(480px, calc(100% - 32px));
+  padding: 45px 35px;
+  background: #060606;
+  color: #ccc;
+  border: 1px solid #444;
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.home-popup::backdrop {
+  background: rgba(0, 0, 0, 0.85);
+}
+
+.popup-content h2 {
+  font-family: var(--font-h2);
+  font-size: 17px;
+  font-style: italic;
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  margin-bottom: 22px;
+}
+
+.popup-content p {
+  margin-bottom: 22px;
+}
+
+/* Formulaire */
+
+.newsletter-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.newsletter-form input {
+  width: 100%;
+  padding: 12px;
+  background: transparent;
+  border: 1px solid #444;
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 12px;
+  outline: none;
+}
+
+.newsletter-form input:focus {
+  border-color: #a64dff;
+}
+
+.newsletter-form input::placeholder {
+  color: #777;
+}
+
+/* Bouton */
+
+.newsletter-form button {
+  padding: 12px;
+  background: transparent;
+  border: 1px solid #a64dff;
+  color: #ccc;
+  font-family: var(--font-body);
+  font-size: 12px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.newsletter-form button:hover {
+  background: #a64dff;
+  color: #fff;
+}
+
+/* Petite mention */
+
+.popup-small {
+  font-size: 10px;
+  color: #777;
+  margin-top: 20px;
+}
+
+/* Fermeture */
+
+.popup-close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  background: transparent;
+  border: none;
+  color: #999;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.popup-close:hover {
+  color: #a64dff;
+}
+
+/* Mobile */
+
+@media (max-width: 700px) {
+  .home-popup {
+    padding: 40px 22px;
+  }
+}
+
