@@ -95,26 +95,37 @@ document.addEventListener("DOMContentLoaded", () => {
       margin-bottom: 3rem;
     }
   </style>
+
   <!-- NEWSLETTER POP UP -->
 
-  <div class="popup-content">
-    <h2>STAY CONNECTED</h2>
+<dialog id="home-popup" class="home-popup">
 
-    <p>
-        Subscribe to our newsletter to receive
-        updates, projects and exclusive content.
-    </p>
+    <button class="popup-close" aria-label="Close">×</button>
 
-    <a
-        href="https://forms.gle/v5n72NRhafQSAkUs6"
-    >
-        SUBSCRIBE
-    </a>
+    <div class="popup-content">
 
-    <p class="popup-small">
-        No spam. Just occasional updates.
-    </p>
-</div>
+        <h2>STAY CONNECTED</h2>
+
+        <p>
+            Subscribe to our newsletter to receive
+            updates, projects and exclusive content.
+        </p>
+
+        <a
+            href="https://forms.gle/v5n72NRhafQSAkUs6"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="newsletter-button">
+            SUBSCRIBE
+        </a>
+
+        <p class="popup-small">
+            No spam. Just occasional updates.
+        </p>
+
+    </div>
+
+</dialog>
 
   <!-- COLONNES DU SITE -->
 
