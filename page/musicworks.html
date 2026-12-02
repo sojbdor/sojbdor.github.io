@@ -693,38 +693,9 @@ Artwork : Eleonore Verger
 
   </div>
 
-
-  <!-- =====================================
-       JAVASCRIPT — BOUTONS DETAILS
-  ====================================== -->
-
-  <script>
-    document.querySelectorAll('.album-toggle').forEach(button => {
-
-      button.addEventListener('click', () => {
-
-        const album = button.closest('.album');
-        const details = album.querySelector('.album-details');
-
-        const isOpen = button.getAttribute('aria-expanded') === 'true';
-
-        button.setAttribute('aria-expanded', String(!isOpen));
-
-        button.textContent = isOpen ? '+' : '−';
-
-        button.setAttribute(
-          'aria-label',
-          isOpen ? 'Afficher les informations' : 'Masquer les informations'
-        );
-
-        details.hidden = isOpen;
-
-      });
-
-    });
-  </script>
 <footer class="site-footer">
     © 2021–2026 — All Rights Reserved.
 </footer>
+  
 </body>
 </html>
