@@ -1,1553 +1,384 @@
-/* ==========================================================
-   SUKKUBE — MASTER CSS
-   Menu commun, contenu, SoundCloud, Releases et Music Works
-   ========================================================== */
-
-/* ==========================================================
-   1. POLICES
-   ========================================================== */
-
-@font-face {
-  font-family: "CommitMono";
-  src: url("../fonts/CommitMono.otf") format("opentype");
-  font-weight: 300;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Future";
-  src: url("../fonts/Future-Italic.ttf") format("truetype");
-  font-weight: 300;
-  font-style: italic;
-  font-display: swap;
-}
-
-
-/* ==========================================================
-   2. VARIABLES
-   ========================================================== */
-
-:root {
-  --bg: #060606;
-  --text: #ccc;
-  --white: #fff;
-  --accent: #a64dff;
-  --muted: #777;
-  --line: #444;
-  --gutter: 2.3%;
-  --header-height: 60px;
-  --font-body: "CommitMono", monospace;
-  --font-h2: "Future", sans-serif;
-  --font-menu: "Future", sans-serif;
-  --title-color: #ccc;
-  --title-letter-spacing: 0.08em;
-}
-
-/* ==========================================================
-   3. RESET ET STYLES GÉNÉRAUX
-   ========================================================== */
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-  background: var(--bg);
-}
-
-body {
-  margin: 0;
-  padding: calc(var(--header-height) + 18px) var(--gutter) 24px;
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--font-body);
-  font-size: 13px;
-  line-height: 1.5;
-  max-width: 100%;
-  overflow-x: hidden;
-}
-
-img,
-iframe {
-  max-width: 100%;
-}
-
-img {
-  height: auto;
-  pointer-events: none;
-  cursor: default;
-}
-
-a {
-  color: var(--text);
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-a:hover {
-  color: var(--white);
-}
-
-a:focus-visible {
-  outline: 1px solid var(--white);
-  outline-offset: 3px;
-}
-
-hr,
-.ma-ligne {
-  border: 0;
-  border-top: 1px solid var(--line);
-  margin: 18px 0;
-}
-
-/* Espacement harmonisé : quand une ligne (hr) suit un titre,
-   l'écart est réduit pour rester proche de celui de Music Works */
-h2 + hr,
-h2 + .ma-ligne {
-  margin-top: -3px;
-}
-
-/* ==========================================================
-   4. TITRES UNIFIÉS
-   Tous les titres : Future italique, 13px, majuscules.
-   Exception conservée : les titres sous les pochettes
-   de la page Releases restent en 11px (voir section 22).
-   ========================================================== */
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: var(--font-menu) !important;
-  font-size: 13px !important;
-  font-style: italic;
-  font-weight: 300;
-  letter-spacing: var(--title-letter-spacing);
-  line-height: 1.3;
-  text-transform: uppercase;
-  color: var(--title-color);
-}
-
-/* ==========================================================
-   5. MENU PRINCIPAL
-   ========================================================== */
-
-.menu {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 1000;
-  display: flex;
-  flex-direction: row;
-  flex-wrap: nowrap;
-  align-items: center;
-  gap: 8px 22px;
-  width: 100%;
-  min-height: var(--header-height);
-  margin: 0;
-  padding: 10px var(--gutter);
-  box-sizing: border-box;
-  background: var(--bg);
-  font-family: var(--font-menu);
-  font-size: 13px;
-  letter-spacing: 0.08em;
-  border-bottom: 3px solid #333;
-  padding-bottom: 9px;
-  line-height: 1.4;
-  text-transform: uppercase;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
-}
-
-.menu::-webkit-scrollbar {
-  display: none;
-}
-
-.menu > a {
-  display: block;
-  flex: 0 0 auto;
-  margin: 0;
-  padding: 6px 0;
-  color: var(--text);
-  white-space: nowrap;
-}
-
-.menu > a:hover {
-  color: var(--white);
-}
-
-.menu > a:active {
-  color: var(--accent);
-}
-
-/* LOGO */
-
-.menu > a:first-child {
-  display: flex;
-  flex: 0 0 auto;
-  align-items: center;
-  margin-right: 8px;
-  padding: 0;
-}
-
-.menu > a:first-child img {
-  display: block;
-
-  width: 180px !important;
-  height: auto !important;
-  max-width: 100% !important;
-  object-fit: contain;
-  filter: grayscale(100%);
-  opacity: 0.8;
-}
-
-/* ==========================================================
-   VERSION MOBILE
-   ========================================================== */
-
-@media screen and (max-width: 768px) {
-
-  .menu {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    width: 100%;
-    min-height: auto;
-    height: auto;
-    padding: 8px 12px;
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 5px 14px;
-    overflow: visible;
-    box-sizing: border-box;
-    font-size: 10px;
-    letter-spacing: 0.04em;
-    line-height: 1.5;
-  }
-
-  .menu > a {
-    white-space: normal;
-    text-align: center;
-    padding: 4px 0;
-  }
-
-  .menu > a:first-child {
-    flex: 0 0 100%;
-    justify-content: center;
-    margin: 0;
-  }
-
-  .menu > a:first-child img {
-    width: 110px !important;
-    max-width: 100% !important;
-    height: auto !important;
-  }
-}
-
-/* PETITS TELEPHONES */
-
-@media screen and (max-width: 380px) {
-
-  .menu {
-    gap: 4px 10px;
-    padding: 6px 8px;
-    font-size: 9px;
-  }
-
-  .menu > a:first-child img {
-    width: 90px !important;
-  }
-}
-
-
-/* ==========================================================
-   6. STRUCTURE DES TROIS COLONNES
-   ========================================================== */
-
-.layout-columns {
-  display: grid;
-  grid-template-columns:
-    minmax(0, 22fr)
-    minmax(0, 48fr)
-    minmax(0, 22fr);
-
-  column-gap: 1.5%;
-  row-gap: 28px;
-  align-items: start;
-  width: 100%;
-}
-
-/* Colonne gauche */
-
-.menu2 {
-  grid-column: 1;
-  grid-row: 1;
-  width: 100%;
-  min-width: 0;
-}
-
-/* Colonne centrale */
-
-.main {
-  grid-column: 2;
-  grid-row: 1;
-  width: 100%;
-  min-width: 0;
-  margin: 0;
-}
-
-/* Colonne droite */
-
-.menu3 {
-  grid-column: 3;
-  grid-row: 1;
-  width: 100%;
-  min-width: 0;
-}
-
-/* ==========================================================
-   7. TYPOGRAPHIE DES TROIS COLONNES
-   ========================================================== */
-
-.menu2,
-.main,
-.menu3 {
-  font-family: var(--font-body);
-  font-size: 13px;
-  font-weight: 300;
-  font-style: normal;
-  text-align: justify;
-  line-height: 1.4;
-  color: var(--text);
-  margin-top: 0;
-  margin-bottom: 12px;
-}
-
-/* Titres */
-
-.menu2 h2,
-.main h2,
-.menu3 h2 {
-  margin: 0 0 12px;
-}
-
-/* Textes */
-
-.main big {
-  line-height: 1.6;
-}
-
-.main em {
-  font-family: var(--font-body);
-  color: var(--accent);
-}
-
-.menu2 b,
-.menu2 strong,
-.main b,
-.main strong,
-.menu3 b,
-.menu3 strong {
-  color: inherit;
-  font-weight: bold;
-}
-
-/* Liens */
-
-.menu2 a,
-.main a,
-.menu3 a {
-  color: inherit;
-}
-
-.menu2 a:hover,
-.main a:hover,
-.menu3 a:hover {
-  color: var(--accent);
-}
-
-/* Vidéo YouTube */
-
-.iframe-youtube {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  height: auto;
-}
-
-.main iframe {
-  max-width: 100%;
-}
-
-
-/* ==========================================================
-   8. BOUTON BOOKING
-   ========================================================== */
-
-.sukkube-booking-button {
-  display: inline-block;
-  font-family: var(--font-menu);
-  font-size: 13px;
-  padding: 6px 12px;
-  color: var(--white);
-  text-decoration: none;
-  transition:
-    color 0.1s ease,
-    background 0.1s ease,
-    border-color 0.1s ease;
-}
-
-.sukkube-booking-button:hover {
-  color: var(--bg);
-  background: var(--white);
-  border-color: var(--white);
-}
-
-
-/* ==========================================================
-   9. RELEASES ET LECTEUR SOUNDCLOUD
-   ========================================================== */
-
-.menu3-header {
-  margin: 0 0 12px;
-  color: var(--white);
-  font-family: var(--font-body);
-  font-size: 13px;
-  letter-spacing: 0.1em;
-}
-
-.menu3-bio {
-  font-family: var(--font-body);
-  font-size: 13px;
-  font-weight: 300;
-  font-style: normal;
-  line-height: 1.5;
-  letter-spacing: normal;
-
-  color: var(--text);
-}
-
-/* Playlist */
-
-.playlist,
-#playlist {
-  width: 100%;
-  max-height: 300px;
-  overflow-y: auto;
-  overflow-x: hidden;
-  overscroll-behavior: smooth;
-}
-
-.loading {
-  padding: 8px 0;
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.track {
-  display: flex;
-  align-items: flex-start;
-  gap: 9px;
-  width: 100%;
-  padding: 9px 6px;
-  border-bottom: 1px solid #292929;
-  color: var(--text);
-  font-family: var(--font-body);
-  font-size: 12px;
-  line-height: 1.5;
-  cursor: pointer;
-  transition:
-    color 0.2s ease,
-    background 0.2s ease;
-}
-
-.track:hover {
-  color: var(--white);
-  background: #151515;
-}
-
-.track.active {
-  color: var(--accent);
-}
-
-.track.unknown {
-  color: var(--muted);
-  cursor: default;
-}
-
-.track-play {
-  flex: 0 0 14px;
-}
-
-.track-number {
-  flex: 0 0 24px;
-  color: var(--muted);
-}
-
-.track.active .track-play,
-.track.active .track-number {
-  color: var(--accent);
-}
-
-.track-title {
-  flex: 1;
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
-
-/* ==========================================================
-   10. GRILLE DE PHOTOS GÉNÉRALE
-   ========================================================== */
-
-.photo-feed {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
-  width: 100%;
-}
-
-
-/* ==========================================================
-   11. PAGES RELEASES — ALBUMS
-   ========================================================== */
-
-/* Grille des pochettes */
-
-.album-page .photo-feed {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 8px;
-  width: 100%;
-  margin-top: 1px;
-  grid-auto-rows: max-content;
-  align-items: start;
-}
-
-/* Pochettes */
-
-.album-page .album-cover {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  overflow: hidden;
-  filter: grayscale(100%);
-  transition: filter 0.4s ease;
-}
-
-.album-page .album:hover .album-cover {
-  filter: grayscale(0%);
-}
-
-@media (hover: none) {
-  .album-page .album:hover .album-cover {
-    filter: grayscale(100%);
-  }
-}
-
-/* Lecteurs intégrés dans les pochettes */
-
-.album-page .album-cover iframe {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100% !important;
-  height: 600px !important;
-  border: 0;
-  display: block;
-}
-
-/* Blocs albums */
-
-.album-page .album {
-  position: static;
-  display: block;
-  height: auto;
-  min-height: 0;
-  max-height: none;
-  overflow: visible;
-  align-self: start;
-}
-
-/* Titres des albums (espacements harmonisés avec Music Works) */
-
-.album-page .album h2,
-.album-page .album-heading h2 {
-  display: block;
-  margin: 10px 0 8px;
-}
-
-/* Descriptions */
-
-.album-page .album p {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: none;
-  overflow: visible;
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
-  color: var(--white);
-  line-height: 1.55;
-}
-
-.album-page .album p.album-info {
-  height: auto;
-  max-height: none;
-  overflow: visible;
-}
-
-/* Détails déroulants */
-
-.album-page .album-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin: 10px 0 8px;
-}
-
-.album-page .album-heading h2 {
-  flex: 1;
-  margin: 0;
-}
-
-.album-page .album-toggle {
-  flex: 0 0 auto;
-  border: none;
-  padding: 0;
-  margin: 0;
-  background: transparent;
-  color: #999;
-  font-size: 16px;
-  font-weight: 300;
-  line-height: 1;
-
-  cursor: pointer;
-}
-
-.album-page .album-toggle:hover {
-  color: #ccc;
-}
-
-.album-page .album-details {
-  position: static;
-  display: block;
-  height: auto;
-  min-height: 0;
-  max-height: none;
-  overflow: visible;
-}
-
-.album-page .album-details[hidden] {
-  display: none !important;
-}
-
-.album-page .album-details .album-info {
-  display: block;
-  height: auto;
-  max-height: none;
-  overflow: visible;
-  white-space: normal;
-}
-
-
-/* ==========================================================
-   12. PAGE FILM
-   ========================================================== */
-
-.film-page .film-project img {
-  display: block;
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-}
-
-
-/* ==========================================================
-   13. PAGE MUSIC WORKS — STRUCTURE GÉNÉRALE
-   ========================================================== */
-
-/* Grille principale */
-
-.musicworks-page .photo-feed {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 28px 16px;
-  width: 100%;
-  margin-top: 18px;
-  align-items: start;
-}
-
-
-/* Suppression des retours à la ligne HTML */
-
-.musicworks-page .photo-feed > br {
-  display: none;
-}
-
-/* Titres des catégories (espacements seulement, typo unifiée) */
-
-.musicworks-page .photo-feed > h2 {
-  grid-column: 1 / -1;
-  margin: 22px 0 -12px;
-  padding: 0 0 9px;
-  border-bottom: 1px solid #333;
-}
-
-/* Première catégorie */
-
-.musicworks-page .photo-feed > h2:first-child {
-  margin-top: 0;
-}
-
-/* Blocs projets */
-
-.musicworks-page .album {
-  display: block;
-  width: 100%;
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  align-self: start;
-}
-
-/* Images des projets */
-
-.musicworks-page .album > img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: auto;
-  object-fit: contain;
-  object-position: center;
-  max-width: 100%;
-  margin: 0 0 10px;
-}
-
-/* Images horizontales */
-
-.musicworks-page .album > img.landscape {
-  aspect-ratio: auto;
-  object-fit: contain;
-}
-
-/* Images seules */
-
-.musicworks-page .album:has(> img:only-child) {
-  align-self: start;
-}
-
-/* Titres des projets (espacements seulement, typo unifiée) */
-
-.musicworks-page .album h2 {
-  display: block;
-  margin: 10px 0 8px;
-}
-
-/* Descriptions */
-
-.musicworks-page .album p,
-.musicworks-page .album p.album-info {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: none;
-  overflow: visible;
-  margin: 0;
-  padding: 0;
-  font-family: var(--font-body);
-  font-size: 12px;
-  font-weight: 300;
-  line-height: 1.55;
-  text-align: left;
-  color: var(--text);
-}
-
-/* Liens des projets */
-
-.musicworks-page .album a {
-  color: var(--white);
-  text-decoration: underline;
-  text-decoration-color: #666;
-  text-underline-offset: 3px;
-  transition: color 0.2s ease;
-}
-
-.musicworks-page .album a:hover {
-  color: var(--accent);
-}
-
-
-/* ==========================================================
-   14. MUSIC WORKS — VIDÉOS YOUTUBE ET VIMEO
-   Dimensions uniformes pour tous les lecteurs
-   ========================================================== */
-
-/* Grille commune de toutes les vidéos */
-.musicworks-page .photo-feed {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
-/* Les vidéos seules occupent une cellule de cette grille */
-.musicworks-page .album:has(> .video-embed) {
-  width: 100%;
-  min-width: 0;
-}
-
-/* Conteneur vidéo : format identique */
-.musicworks-page .video-embed {
-  position: relative;
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  background: #111;
-  margin: 0 0 10px;
-}
-
-/* Lecteur YouTube ou Vimeo */
-.musicworks-page .video-embed iframe {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
-
-/* Galerie : même grille que les autres vidéos */
-.musicworks-page .video-gallery {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px;
-  width: 100%;
-}
-
-.musicworks-page .video-gallery .video-embed {
-  width: 100%;
-  margin: 0;
-}
-
-/* Tablettes */
-@media (min-width: 701px) and (max-width: 1100px) {
-  .musicworks-page .photo-feed {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .musicworks-page .video-gallery {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-/* Mobiles */
-@media (max-width: 700px) {
-  .musicworks-page .photo-feed {
-    grid-template-columns: 1fr;
-  }
-
-  .musicworks-page .video-gallery {
-    grid-template-columns: 1fr;
-    gap: 18px;
-  }
-}
-
-/* ==========================================================
-   15. TITRES ET BOUTONS DÉROULANTS
-   ========================================================== */
-
-/* Style par défaut : présentation verticale.
-   Évite que le titre et tout le texte de la BIO
-   soient répartis en colonnes sur la page d'accueil. */
-
-.album-heading {
-  display: block;
-  width: 100%;
-  margin: 10px 0 8px;
-}
-
-/* Les pages Music Works conservent leur titre et leur bouton
-   sur une même ligne. La page Releases garde ses règles dédiées
-   dans les sections 11 et 22. */
-
-.musicworks-page .album-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.musicworks-page .album-heading h2 {
-  flex: 1;
-  margin: 0;
-}
-
-/* Présentation de la BIO sur la page d'accueil */
-
-.menu2 .album-heading {
-  display: block;
-  width: 100%;
-  text-align: left;
-}
-
-.menu2 .album-heading h2 {
-  display: block;
-  margin: 0 0 12px;
-}
-
-.menu2 .album-info {
-  display: block;
-  margin: 10px 0;
-}
-
-.menu2 .album-details {
-  display: block;
-  width: 100%;
-  text-align: left;
-}
-
-.album-toggle {
-  border: none;
-  padding: 0;
-  margin: 0 0 0 5px;
-  background: transparent;
-  color: #999;
-  font-size: 16px;
-  font-weight: 300;
-  line-height: 1;
-  cursor: pointer;
-}
-
-.album-toggle:hover {
-  color: #ccc;
-}
-
-.album-details[hidden],
-.menu2 .album-details[hidden] {
-  display: none !important;
-}
-
-
-/* ==========================================================
-   16. FOND GLOBAL
-   ========================================================== */
-
-html,
-body,
-.menu {
-  background: var(--bg) !important;
-}
-
-
-/* ==========================================================
-   17. DÉFILEMENT DES COLONNES — ORDINATEUR
-   ========================================================== */
-
-@media (min-width: 701px) {
-
-  html,
-  body {
-    height: 100%;
-    overflow: hidden;
-  }
-
-  body {
-    height: 100vh;
-  }
-
-  .layout-columns {
-    height: calc(100vh - var(--header-height) - 42px);
-    align-items: stretch;
-  }
-
-  .menu2,
-  .main,
-  .menu3 {
-    height: 100%;
-    min-height: 0;
-    overflow-y: auto;
-    overflow-x: hidden;
-    overscroll-behavior: contain;
-  }
-
-}
-
-
-/* ==========================================================
-   18. RELEASES ET MUSIC WORKS — DÉFILEMENT VERTICAL
-   ========================================================== */
-
-@media (min-width: 701px) {
-
-  html:has(.album-page),
-  body:has(.album-page),
-  body.album-page {
-    height: auto !important;
-    min-height: 100%;
-    overflow-x: hidden !important;
-    overflow-y: auto !important;
-  }
-
-  body:has(.album-page) .layout-columns,
-  body.album-page .layout-columns {
-    height: auto !important;
-    min-height: 100vh;
-
-    align-items: start;
-  }
-
-  body:has(.album-page) .menu2,
-  body:has(.album-page) .main,
-  body:has(.album-page) .menu3,
-  body.album-page .menu2,
-  body.album-page .main,
-  body.album-page .menu3 {
-    height: auto !important;
-    max-height: none !important;
-    overflow: visible !important;
-  }
-}
-
-/* ==========================================================
-   19. TABLETTES
-   701 PX À 1100 PX
-   ========================================================== */
-
-@media (min-width: 701px) and (max-width: 1100px) {
-
-  :root {
-    --gutter: 2%;
-    --header-height: 82px;
-  }
-
-  body {
-    font-size: 12px;
-  }
-
-  /* Menu */
-
-  .menu {
-    gap: 10px 16px;
-    font-size: 12px;
-  }
-
-  .menu > a:first-child img {
-    width: 48px;
-  }
-
-  /* Colonnes */
-
-  .layout-columns {
-    grid-template-columns:
-      minmax(0, 23fr)
-      minmax(0, 48fr)
-      minmax(0, 23fr);
-
-    column-gap: 1%;
-  }
-
-  .main {
-    max-height: 60vh;
-    overflow-y: auto;
-    overflow-x: hidden;
-  }
-
-  /* Grille générale */
-
-  .photo-feed {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  /* Releases */
-
-  .album-page .photo-feed {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  /* Music Works */
-
-  .musicworks-page .photo-feed {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px 14px;
-  }
-
-  .musicworks-page .video-gallery {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-}
-
-/* ==========================================================
-   20. MOBILES
-   JUSQU'À 700 PX
-   ========================================================== */
-
-@media (max-width: 700px) {
-
-  :root {
-    --gutter: 14px;
-    --header-height: 74px;
-  }
-
-  body {
-    padding-top: calc(var(--header-height) + 16px);
-    font-size: 12px;
-  }
-
-  /* Menu */
-
-  .menu {
-    gap: 16px;
-    min-height: var(--header-height);
-    padding: 8px var(--gutter);
-    font-size: 11px;
-    letter-spacing: 0.06em;
-  }
-
-  .menu > a:first-child {
-    margin-right: 0;
-  }
-
-  .menu > a:first-child img {
-    width: 44px;
-  }
-
-  /* Colonnes */
-
-  .layout-columns {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-
-    gap: 30px;
-  }
-
-  .menu2,
-  .main,
-  .menu3 {
-    position: static;
-    width: 100%;
-    max-width: none;
-    min-width: 0;
-    height: auto;
-    max-height: none;
-    margin: 0;
-    overflow: visible;
-  }
-
-  .main {
-    order: 1;
-  }
-
-  .menu2 {
-    order: 2;
-  }
-
-  .menu3 {
-    order: 3;
-  }
-
-  /* Vidéos */
-
-  .iframe-youtube {
-    width: 100%;
-  }
-
-  /* Playlist */
-
-  .playlist,
-  #playlist {
-    max-height: 320px;
-  }
-
-  /* Grille générale */
-
-  .photo-feed {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-
-    gap: 8px;
-    margin-top: 24px;
-  }
-
-  /* Releases */
-
-  .album-page .photo-feed {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-  }
-
-  /* Music Works */
-
-  .musicworks-page .photo-feed {
-    grid-template-columns: 1fr;
-
-    gap: 28px;
-    margin-top: 14px;
-  }
-
-  .musicworks-page .photo-feed > h2 {
-    margin-top: 16px;
-    margin-bottom: -8px;
-  }
-
-  .musicworks-page .album h2 {
-    font-size: 13px;
-  }
-
-  .musicworks-page .album p,
-  .musicworks-page .album p.album-info {
-    font-size: 12px;
-    line-height: 1.6;
-  }
-
-  /* Galerie Fun : 2 vidéos par ligne */
-
-  .musicworks-page .video-gallery {
-    grid-column: 1;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-
-}
-
-
-/* ==========================================================
-   21. TRÈS PETITS ÉCRANS
-   JUSQU'À 380 PX
-   ========================================================== */
-
-@media (max-width: 380px) {
-
-  .menu {
-    gap: 13px;
-    font-size: 10px;
-  }
-
-  .photo-feed {
-    gap: 6px;
-  }
-
-  /* Galerie Fun : 1 vidéo par ligne */
-
-  .musicworks-page .video-gallery {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* ==========================================================
-   22. RELEASES — TITRES PLUS PETITS SOUS LES IMAGES
-   Exception volontaire : sur la page Releases (hors Music
-   Works), les titres sous les pochettes restent en 11px.
-   ========================================================== */
-
-.album-page:not(.musicworks-page) .album-heading h2 {
-  font-size: 11px !important;
-  margin: 0;
-}
-
-/* Espacement titre et bouton (harmonisé avec Music Works) */
-
-.album-page:not(.musicworks-page) .album-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin: 10px 0 8px;
-}
-
-/* Bouton + */
-
-.album-page:not(.musicworks-page) .album-toggle {
-  font-family: var(--font-body);
-  font-size: 15px;
-  font-weight: 300;
-  color: #999;
-  padding: 2px 4px;
-  cursor: pointer;
-  background: transparent;
-  border: none;
-  flex-shrink: 0;
-}
-
-.album-page:not(.musicworks-page) .album-toggle:hover {
-  color: white;
-}
-
-/* Informations déroulantes */
-
-.album-page:not(.musicworks-page) .album-details .album-info {
-  font-family: var(--font-body);
-  font-size: 11px;
-  font-weight: 300;
-  line-height: 1.55;
-  text-align: left;
-  color: #aaa;
-  margin: 0 0 10px;
-  padding: 0;
-}
-
-/* Liens dans les descriptions */
-
-.album-page:not(.musicworks-page) .album-details a {
-  color: #ccc;
-}
-
-.album-page:not(.musicworks-page) .album-details a:hover {
-  color: white;
-}
-
-/* Masquer les détails fermés */
-
-.album-page:not(.musicworks-page) .album-details[hidden] {
-  display: none !important;
-}
-
-/* ==========================================================
-   ANIMATION DU LOGO AU CLIC
-   ========================================================== */
-
-.menu > a:first-child img {
-  position: relative;
-}
-
-/* Animation du reflet */
-.menu > a:first-child {
-  position: relative;
-  overflow: hidden;
-}
-
-.menu > a:first-child::after {
-  content: "";
-  position: absolute;
-  top: -50%;
-  left: -75%;
-  width: 40%;
-  height: 200%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.65),
-    transparent
-  );
-  transform: skewX(-25deg);
-  opacity: 0;
-  pointer-events: none;
-}
-
-.menu > a:first-child.logo-reflet::after {
-  animation: reflet-logo 0.7s ease-out;
-}
-
-@keyframes reflet-logo {
-  0% {
-    left: -75%;
-    opacity: 0;
-  }
-  20% {
-    opacity: 1;
-  }
-  100% {
-    left: 130%;
-    opacity: 0;
-  }
-}
-
-/* FORCE LA TYPOGRAPHIE DU MENU SUR MOBILE */
-
-@media (max-width: 700px) {
-  .menu,
-  .menu > a {
-    font-family: "Future", sans-serif !important;
-    font-style: italic !important;
-    font-weight: 300 !important;
-    text-transform: uppercase;
-  }
-}
-
-/* CORRECTION MENU SMARTPHONE */
-
-@media only screen and (max-width: 768px) {
-
-  .menu {
-    position: fixed !important;
-    top: 0 !important;
-    left: 0 !important;
-    right: 0 !important;
-
-    display: flex !important;
-    flex-direction: row !important;
-    flex-wrap: wrap !important;
-    justify-content: center !important;
-    align-items: center !important;
-
-    width: 100% !important;
-    height: auto !important;
-    min-height: 0 !important;
-
-    padding: 10px 12px !important;
-    margin: 0 !important;
-    gap: 5px 16px !important;
-
-    box-sizing: border-box !important;
-
-    overflow: visible !important;
-  }
-
-  /* LOGO */
-  .menu > a:first-child {
-    flex: 0 0 100% !important;
-    justify-content: center !important;
-    margin: 0 !important;
-    padding: 0 !important;
-  }
-
-  .menu > a:first-child img {
-    width: 130px !important;
-    max-width: 130px !important;
-    height: auto !important;
-  }
-
-  /* LIENS */
-  .menu > a:not(:first-child) {
-    flex: 0 1 auto !important;
-    white-space: normal !important;
-    text-align: center !important;
-    font-size: 10px !important;
-    letter-spacing: 0.04em !important;
-    padding: 5px 0 !important;
-  }
-
-}
-
-/* ==========================================================
-   SUKKUBE — NEWSLETTER POPUP
-   ========================================================== */
-
-.home-popup {
-  position: fixed;
-  width: min(480px, calc(100% - 32px));
-  padding: 45px 35px;
-  background: #060606;
-  color: #ccc;
-  border: 1px solid #444;
-  font-family: var(--font-body);
-  font-size: 13px;
-  line-height: 1.6;
-  text-align: center;
-}
-
-.home-popup::backdrop {
-  background: rgba(0, 0, 0, 0.85);
-}
-
-.popup-content h2 {
-  font-family: var(--font-h2);
-  font-size: 17px !important;
-  font-style: italic;
-  font-weight: 300;
-  letter-spacing: 0.08em;
-  margin-bottom: 22px;
-}
-
-.popup-content p {
-  margin-bottom: 22px;
-}
-
-/* Formulaire */
-
-.newsletter-form {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-top: 25px;
-}
-
-.newsletter-form input {
-  width: 100%;
-  padding: 12px;
-  background: transparent;
-  border: 1px solid #444;
-  color: #fff;
-  font-family: var(--font-body);
-  font-size: 12px;
-  outline: none;
-}
-
-.newsletter-form input:focus {
-  border-color: #a64dff;
-}
-
-.newsletter-form input::placeholder {
-  color: #777;
-}
-
-/* Bouton */
-
-.newsletter-form button {
-  padding: 12px;
-  background: transparent;
-  border: 1px solid #a64dff;
-  color: #ccc;
-  font-family: var(--font-body);
-  font-size: 12px;
-  cursor: pointer;
-  transition: 0.2s;
-}
-
-.newsletter-form button:hover {
-  background: #a64dff;
-  color: #fff;
-}
-
-/* Petite mention */
-
-.popup-small {
-  font-size: 10px;
-  color: #777;
-  margin-top: 20px;
-}
-
-/* Fermeture */
-
-.popup-close {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  background: transparent;
-  border: none;
-  color: #999;
-  font-size: 22px;
-  cursor: pointer;
-}
-
-.popup-close:hover {
-  color: #a64dff;
-}
-
-/* Mobile */
-
-@media (max-width: 700px) {
-  .home-popup {
-    padding: 40px 22px;
-  }
-}
-
-.site-footer {
-  text-align: center;
-  padding: 20px;
-  margin-top: 40px;
-  font-size: 13px;
-  color: #888;
-}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta
+    name="description"
+    content="SUKKUBE — Live act, DJ sets and electronic music productions based in Toulouse, France."
+  >
+
+  <title>SUKKUBE - Home</title>
+
+  <link
+    rel="shortcut icon"
+    type="image/x-icon"
+    href="../pix/favicon.ico"
+  >
+
+  <link rel="stylesheet" href="../css/master.css">
+
+  
+  <script>
+    function anti_clic() {
+      alert(
+        "These photos are copyrighted by their respective owners. All rights reserved. Unauthorized use prohibited."
+      );
+      return false;
+    }
+  </script>
+</head>
+
+<body>
+
+  <!-- MENU PRINCIPAL -->
+
+  <nav class="menu" aria-label="Main navigation">
+
+    <a href="../index.html" aria-label="SUKKUBE home">
+      <img
+        src="../pix/Sukkube2B.svg"
+        alt="SUKKUBE"
+        oncontextmenu="return anti_clic()"
+        draggable="false"
+      >
+    </a>
+
+    <a href="../page/releases.html">releases</a>
+    <a href="../page/musicworks.html">music works</a>
+  </nav>
+
+  <style>
+    .video-embed {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      aspect-ratio: 16 / 9;
+    }
+
+    .video-embed iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .clip-project {
+      margin-bottom: 3rem;
+    }
+  </style>
+
+  <!-- NEWSLETTER POP UP -->
+
+<dialog id="home-popup" class="home-popup">
+
+    <button class="popup-close" aria-label="Close">×</button>
+
+    <div class="popup-content">
+
+        <h2>STAY CONNECTED</h2>
+
+        <p>
+            Subscribe to my newsletter to receive
+            updates, projects and exclusive content.
+        </p>
+
+        <a
+            href="https://forms.gle/v5n72NRhafQSAkUs6"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="newsletter-button">
+            SUBSCRIBE
+        </a>
+
+        <p class="popup-small">
+            No spam. Just occasional updates.
+        </p>
+
+    </div>
+
+</dialog>
+
+  <!-- COLONNES DU SITE -->
+
+  <div class="layout-columns">
+
+    <!-- COLONNE GAUCHE : PRÉSENTATION -->
+
+    <aside class="menu2">
+    
+
+<article class="album">
+
+  <div class="album-heading">
+    SUKKUBE what is it?<br>
+    Live act, djsets and electronic music productions
+    based in France. She creates dystopian, non standard,
+    whispered techno. Her style is inspired by artists such
+    as Laurent Garnier, Ben Klock and Andy Stott.<br>
+
+    <p class="album-info">
+     LONG BIO:
+      <button
+        class="album-toggle"
+        aria-expanded="false"
+        aria-label="Afficher les informations"
+        type="button"
+      >+</button>
+    </p>
+
+    <div class="album-details" hidden>
+
+      At the age of six, her grandmother gave her a synthesiser.
+      That was when her musical journey began; her mother used to
+      listen to Depeche Mode and Amy Winehouse. She learnt to play
+      the guitar with her neighbour and formed her first band.
+      Later, she met Wizard, who showed her a few tricks on Ableton.
+      <br><br>
+      In 2016, she discovered Dommune radio and stumbled across DJ
+      sets by the likes of Bruna and Stanislav Tolkachev, as well as
+      tracks by Porter Ricks, Positive Centre, DJ Rush, Roma Zuckerman
+      and Peter Van Hoesen.
+      <br><br>
+      After graduating from isdaT (Institute Superior of the Arts of
+      Toulouse), she moved to Berlin, where she has been performing
+      live since 2021. The same year, she founded Associate Records.
+      <br><br>
+      Since 2023, she has been collaborating with Force Inc. Mille
+      Plateaux, presenting modular performances. In 2024, she joined
+      the IPN collective in Toulouse, where she coordinates artistic
+      events and concerts.
+      <br><br>
+      Renowned for her live sound performances, she has performed at:
+      About Blank, Superbooth, gART.n, Fitzroy Klub, Forum Klub,
+      Ved Siden Af, Le Groove, Métronum, La Cabane,
+      Le Printemps de Bourges, LaPéniche.
+    </div>
+  </div>
+</article>
+      
+      <hr class="ma-ligne">
+      RELEASES ON:
+      <a href="https://detund.bandcamp.com/merch">DETROIT UNDERGROUND</a>,
+      <a href="https://augmentedresearch.bandcamp.com/merch">AUGMENTED RESEARCH</a>,
+      <a href="https://bcco.bandcamp.com/merch">BCCO</a>,
+      <a href="https://diffusereality.bandcamp.com/">DIFFUSE REALITY</a>,
+      <a href="https://thebrvtalist.bandcamp.com/merch">BRVTALIST</a>,
+      <a href="https://examine-archive.bandcamp.com/merch">EXAMINE-ARCHIVE</a>,
+      <a href="https://fallenmetropolis.bandcamp.com/merch">FALLEN METROPOLIS</a>,
+      <a href="https://muhely.bandcamp.com/merch">MUHELY</a>
+
+      <hr class="ma-ligne">
+      Booking : charlenelevasseur3@gmail.com
+      <hr class="ma-ligne">
+      
+      Production: Super Brut<br>
+      Running: <a href="https://soundcloud.com/associaterecords">Associate Records</a><br><br>
+      Finalist: Les inouïs 2026<br>
+      Opening: Andrea Taeggi, Jessica Kert, Halosaur, Abstrs, Vixen, Manu Le Malin
+      Socials:<a href="https://www.submithub.com/link/sukkube">Submithub</a><br>
+    
+   
+    </aside>
+
+    <!-- COLONNE CENTRALE : ACCEUIL -->
+
+    <main class="main">
+
+     <div class="video-embed">
+        <iframe
+          class="iframe-youtube"
+          src="https://www.youtube.com/embed/videoseries?si=KT-aJVCgaG17IXy6&amp;list=PLglLsmt_6-v5ft_9YD3DaPINoiGXE9bBc"
+          title="SUKKUBE videos"
+          loading="lazy"
+          allowfullscreen>
+        </iframe>
+      </div>
+      
+    <hr class="ma-ligne">
+
+    <div class="photo-feed">
+      <img src="../photoalbum/sukkube6.jpg" alt="Sukkube photo 6" loading="lazy">
+      <img src="../photoalbum/sukkube7.jpg" alt="Sukkube photo 7" loading="lazy">
+      <img src="../photoalbum/sukkube8.jpg" alt="Sukkube photo 8" loading="lazy">
+      <img src="../photoalbum/sukkube9.jpg" alt="Sukkube photo 9" loading="lazy">
+      <img src="../photoalbum/sukkube10.jpg" alt="Sukkube photo 10" loading="lazy">
+      <img src="../photoalbum/sukkube11.jpg" alt="Sukkube photo 11" loading="lazy">
+      <img src="../photoalbum/sukkube12.jpg" alt="Sukkube photo 12" loading="lazy">
+      <img src="../photoalbum/sukkube13.jpg" alt="Sukkube photo 13" loading="lazy">
+      <img src="../photoalbum/sukkube14.jpg" alt="Sukkube photo 14" loading="lazy">
+      <img src="../photoalbum/sukkube16.jpg" alt="Sukkube photo 16" loading="lazy"><br><br>
+      © 2021–2026 — All Rights Reserved.
+  </div>
+    
+    </main>
+
+    <!-- COLONNE DROITE : PLAYLIST / DATES -->
+
+    <aside class="menu3">
+
+      <div class="menu3-header">
+        <span><h2>RELEASES</h2></span>
+      </div>
+
+      <div id="playlist" class="playlist" aria-label="SoundCloud playlist">
+        <div class="loading">LOADING...</div>
+      </div>
+
+      <iframe
+        id="soundcloud-player"
+        title="SoundCloud audio"
+        src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/soundcloud%253Aplaylists%253A1998325212&amp;auto_play=false"
+        style="display:none"
+        scrolling="no"
+        frameborder="no"
+        allow="autoplay; encrypted-media">
+      </iframe>
+  <br>
+      
+  <!-- DATES (dans le menu 3) -->
+      <div class="menu3-bio">
+    
+      <h2>TOUR DATES</h2>
+      <hr class="ma-ligne">
+      2027<br>
+      04/06 CASTRES - live, Les Siètes Électorniques, Musée Goya <em>New</em><br>
+      ../04 TBA - live, <em>New</em><br>
+      ../03 TBA - live, <em>New</em><br>
+      06/03 TBA - live, <em>New</em><br>
+      06/02 TOULOUSE - live, L'Odyssée Spectacle <em>New</em><br><br>
+      
+      2026<br>
+      09/12 TOULOUSE - live, Le Poinçonneur <em>New</em><br>
+      27/11 TOULOUSE - live, Le Festival Girls Don't Cry, La Cabane <em>New</em><br>
+      26/11 TOULOUSE - djset, Le Dada <em>New</em><br>
+      13/10 LE BOSC - live, La Bargerie <em>New</em><br>
+      18/10 TOULOUSE - djset, Nuance Records<br>
+      10/10 MURET - djset, Le Festival Le Vent Se Lève<br>
+      03/10 RAMONVILLE - live, Le Festival Visiophare<br>
+      02/10 CHALON-SUR-SAÔNE - live, LaPéniche<br>
+      23/09 TOULOUSE - djset, Le Dada<br>
+      23/09 CAHORS - live, Les Docks TBC<br>
+      12/09 TOULOUSE - djset, La Chapelle des Carmélites<br>
+      10/07 LA ROCHELLE - live, Le FrancOff, La Fabuleuse Cantine<br>
+      12/06 CORDES-SUR-CIEL - djset, La Brasserie Auros<br>
+      30/05 TOULOUSE - live, Le Chorus<br>
+      23/05 TOULOUSE - djset, L'Eglise du Gesù<br>
+      22/05 TOULOUSE - djset, Le Rex<br>
+      14/05 TOULOUSE - djset, Le Dada<br>
+      02/05 BERLIN (GERMANY) - live, About Blank<br>
+      14/04 BOURGES - live, iNOUÏS, Le Printemps de Bourges<br>
+      21/03 TOULOUSE - djset, Le Little O'Clock<br>
+      27/02 TOULOUSE - live, Le Taquin<br>
+      21/02 TOULOUSE - djset, Le Local Piquemil<br>
+      07/02 TOULOUSE - live, Le Rex<br>
+      30/01 TOULOUSE - live, Microgroove<br>
+      16/01 TOULOUSE - live, La Maison Blanche<br>
+      09/01 TOULOUSE - live, Le Metronum<br><br>
+
+      2025<br>
+      31/12 BERLIN (GERMANY) - live, L'Officina<br>
+      28/11 TOULOUSE - djset, Le Dada<br>
+      21/11 FRANCFORT (GERMANY) - live, HFG Kapelle<br>
+      14/11 TOULOUSE - live, IPN<br>
+      05/09 TOULOUSE - live, Le Dada<br>
+      31/05 GENÈVE (SWITZERLAND) - live, Le Groove<br>
+      26/04 TOULOUSE - live, Le Forum de la Cartoucherie<br>
+      06/04 GRAZ (AUSTRIA) - live, Forum Klub<br>
+      28/03 TOULOUSE - live, IPN<br>
+      12/03 TOULOUSE - djset, Le Dada<br>
+      25/01 TOURNEFEUILLE - live, Le Phare<br><br>
+
+      2024<br>
+      18/10 TOULOUSE - live, IPN<br>
+      28/09 TOULOUSE - live, Le Comité Des Fêtes<br>
+      14/09 PARIS - live, Le Chinois Montreuil<br>
+      07/09 CORBIÈRE - live, Secret Place<br>
+      14/07 TOULOUSE - djset, Jardin Monplaisir<br>
+      21/06 TOULOUSE - live, Ruff Club<br>
+      15/06 TOULOUSE - live, IPN<br>
+      17/05 BERLIN (GERMANY) - live w/ Jessica Kert, Superbooth<br>
+      06/04 TOURNEFEUILLE - live, Le Phare<br>
+      05/04 TOULOUSE - live, Le Dada<br>
+      22/03 TOULOUSE - live, IPN<br>
+      08/03 TOULOUSE - live, Music Action<br>
+      01/02 TOULOUSE - live, Nuance Record<br><br>
+      
+      2023<br>
+      01/12 TOULOUSE - live, La Station<br>
+      22/11 TOULOUSE - live, Les Halles De La Cartoucherie<br>
+      27/10 GRAZ (AUSTRIA) - live, Le Forum Club<br>
+      07/10 BORDEAUX - live, Wav Form Studio<br>
+      23/09 SAINT LYS - live, Terre Blanques<br>
+      15/09 PARIS - live, Le Zorba<br>
+      09/09 VALLESVILLE - live, La Mami<br>
+      29/07 CARBONNE - live, Le Festival Jardinade<br>
+      01/07 YVETOT - djset, Secret Place<br>
+      25/06 TOULOUSE - live, Nuance Records<br>
+      09/06 BERLIN (GERMANY) - live, Dream Baby Dream Bar<br>
+      18/03 TOULOUSE - live, Azul Portal<br>
+      10/02 TOULOUSE - live, Azul Portal<br><br>
+
+      2022<br>
+      16/12 BERLIN (GERMANY) - live, AVA Club<br>
+      18/11 BERLIN (GERMANY) - live, Acud Macht Neu<br>
+      06/11 BERLIN (GERMANY) - live, Paloma Bar<br>
+      28/10 BERLIN (GERMANY) - live, Officina<br>
+      23/09 TOULOUSE - live, Le Caméléon<br>
+      14/07 BERLIN (GERMANY) - live, Fitzroy Club<br>
+      05/04 BERLIN (GERMANY) - djset, Block1<br><br>
+
+      2021<br>
+      25/11 COPENHAGEN (DENMARK) - live, Ved Siden Af<br>
+      09/10 BERLIN (GERMANY) - live, Block1<br>
+      21/08 BERLIN (GERMANY) - live, gART.n<br>
+      26/08 BERLIN (GERMANY) - live, Block1<br>
+      12/06 BERLIN (GERMANY) - live, Block1<br>
+      19/06 BERLIN (GERMANY) - live, Block1<br>
+      Before under the name of Sojbdor, Dremte, Maryline and Juliette<br><br>
+
+      <h2>Radio Residency</h2>
+      <hr class="ma-ligne">
+      Campus FM Toulouse : SANS BLABLA
+      <a href="https://www.mixcloud.com/sojbdor/playlists/sans-blabla-sojbdor-campusfm-toulouse/">2019 - 2021</a>
+      /
+      <a href="https://on.soundcloud.com/LUzi3rNSvCiiBuevpK">2025 - 2026</a><br>
+      Sphere Radio : KRKRKR
+      <a href="https://www.mixcloud.com/sojbdor/playlists/krkrkr-sojbdor-sphere-radio/">2021 - 2022</a><br>
+      Appearance: Codec992, Radio28, Tapetown Radio, HKRC, Egregore, Microwave Radio<br><br>
+
+      <h2>Sukkube's tracks have been mixed by and at:</h2>
+      <hr class="ma-ligne">
+      Lain Iwakura, HFG Radio, NONFERENCE TAKEOVER, <em>Saint-Cyprien</em><br>
+      Roma Zuckerman (Trip recordings), Pax Serie Amsterdam, <em>Fall Winter</em><br>
+      Roma Zuckerman (Trip recordings), Beats Donor, <em>Nobody Can Save You and Quark</em><br>
+      Ianiiiron, Kurpachill, <em>First Metropole</em><br>
+      Alex Carrera, Backdoor Radio <em>I Can't Explain It</em><br>
+      Word of Command, NTS, <em>You Take A Lot Of Space</em><br>
+      Berenice Llorens, Female Pressure Podcast, <em>Scuba</em><br>
+      Berenice Llorens, Refuge Radio, <em>Freq Gate</em><br>
+      Sage-s, WIR, <em>Micro Paralysis</em><br>
+      Janne Tavi, Reboot.FM Berlin, <em>Animal</em><br>
+      Ice-eyes, Stegi Radio, <em>Pamphlet</em><br>
+      Madmans Pannychis, Vūdcast_044, <em>Jewellery Promoter (Young Faith &amp; Promea Remix)</em><br>
+      RFTA, Feel Festival - Non Salon, <em>Just Stop To Be An Idiot (Collective Russia and Associate Records)</em><br>
+      Valerie Crepesse - Venus Club, <em>Merry Crisis</em><br><br>
+
+</div>
+    </aside>
+
+  </div>
+    
+
+  <!-- SCRIPTS -->
+  <script src="../js/soundcloud.js"></script>
+  <script src="../js/newsletter-popup.js"></script>
+  <script src="https://w.soundcloud.com/player/api.js"></script>
+  <script src="../js/player.js" defer></script>
+
+<footer class="site-footer">
+</footer>
+</body>
+</html>
