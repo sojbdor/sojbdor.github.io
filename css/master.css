@@ -584,7 +584,7 @@ h6 {
 .album-page .album h2,
 .album-page .album-heading h2 {
   display: block;
-  margin: 10px 0 8px;
+  margin: 0px;
 }
 
 /* Descriptions */
@@ -686,7 +686,7 @@ h6 {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 28px 16px;
   width: 100%;
-  margin-top: 18px;
+  margin-top: 1px;
   align-items: start;
 }
 
