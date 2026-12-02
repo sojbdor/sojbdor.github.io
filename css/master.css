@@ -278,7 +278,7 @@ h6 {
   display: grid;
   grid-template-columns:
     minmax(0, 26fr)
-    minmax(0, 46fr)
+    minmax(0, 40fr)
     minmax(0, 26fr);
 
   column-gap: 0.5%;
