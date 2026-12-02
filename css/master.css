@@ -281,7 +281,7 @@ h6 {
     minmax(0, 48fr)
     minmax(0, 22fr);
 
-  column-gap: 3%;
+  column-gap: 1.5%;
   row-gap: 28px;
   align-items: start;
   width: 100%;
@@ -1055,7 +1055,7 @@ body,
       minmax(0, 48fr)
       minmax(0, 23fr);
 
-    column-gap: 2%;
+    column-gap: 1%;
   }
 
   .main {
