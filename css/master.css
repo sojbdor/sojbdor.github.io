@@ -277,11 +277,11 @@ h6 {
 .layout-columns {
   display: grid;
   grid-template-columns:
-    minmax(0, 22fr)
-    minmax(0, 48fr)
-    minmax(0, 22fr);
+    minmax(0, 26fr)
+    minmax(0, 46fr)
+    minmax(0, 26fr);
 
-  column-gap: 1.5%;
+  column-gap: 0.5%;
   row-gap: 28px;
   align-items: start;
   width: 100%;
