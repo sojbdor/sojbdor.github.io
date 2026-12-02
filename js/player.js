@@ -241,3 +241,40 @@
   });
 })();
 
+
+
+/* ==================================================
+   SUKKUBE — ALBUM DETAILS TOGGLE
+   ================================================== */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  document.querySelectorAll(".album-toggle").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+      const album = button.closest(".album");
+      const details = album.querySelector(".album-details");
+
+      if (!details) return;
+
+      const isOpen = button.getAttribute("aria-expanded") === "true";
+
+      button.setAttribute("aria-expanded", String(!isOpen));
+
+      button.textContent = isOpen ? "+" : "−";
+
+      button.setAttribute(
+        "aria-label",
+        isOpen ? "Afficher les informations" : "Masquer les informations"
+      );
+
+      details.hidden = isOpen;
+
+    });
+
+  });
+
+});
+
+
