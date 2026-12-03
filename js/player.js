@@ -283,4 +283,139 @@ document.addEventListener("DOMContentLoaded", function () {
 
 });
 
+/* ==================================================
+   SUKKUBE — FLUID CURSOR ANIMATION
+   ================================================== */
+
+(function () {
+  "use strict";
+
+  const canvas = document.getElementById("cursor-fluid");
+
+  if (!canvas) return;
+
+  const ctx = canvas.getContext("2d");
+
+  if (!ctx) return;
+
+  let width = 0;
+  let height = 0;
+  let dpr = 1;
+
+  const mouse = {
+    x: window.innerWidth / 2,
+    y: window.innerHeight / 2,
+    targetX: window.innerWidth / 2,
+    targetY: window.innerHeight / 2,
+    active: false
+  };
+
+  let opacity = 0;
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+
+    width = window.innerWidth;
+    height = window.innerHeight;
+
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  window.addEventListener("resize", resize);
+
+  window.addEventListener("pointermove", function (event) {
+    if (event.pointerType !== "mouse") return;
+
+    mouse.targetX = event.clientX;
+    mouse.targetY = event.clientY;
+    mouse.active = true;
+  });
+
+  window.addEventListener("pointerleave", function () {
+    mouse.active = false;
+  });
+
+  function drawBlob(x, y, radius, color) {
+    const gradient = ctx.createRadialGradient(
+      x, y, 0,
+      x, y, radius
+    );
+
+    gradient.addColorStop(0, color);
+    gradient.addColorStop(0.35, color.replace(/[\d.]+\)$/, "0.07)"));
+    gradient.addColorStop(1, "rgba(0,0,0,0)");
+
+    ctx.fillStyle = gradient;
+
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  let time = 0;
+
+  function animate() {
+    ctx.clearRect(0, 0, width, height);
+
+    mouse.x += (mouse.targetX - mouse.x) * 0.055;
+    mouse.y += (mouse.targetY - mouse.y) * 0.055;
+
+    opacity += ((mouse.active ? 1 : 0.25) - opacity) * 0.025;
+
+    time += 0.008;
+
+    const x = mouse.x;
+    const y = mouse.y;
+
+    const radius = Math.min(width, height) * 0.32;
+
+    ctx.globalAlpha = opacity;
+    ctx.globalCompositeOperation = "screen";
+
+    // Electric blue
+    drawBlob(
+      x + Math.sin(time) * 65,
+      y + Math.cos(time * 0.8) * 55,
+      radius,
+      "rgba(15, 55, 255, 0.20)"
+    );
+
+    // Violet
+    drawBlob(
+      x - 100 + Math.cos(time * 0.7) * 75,
+      y + 80 + Math.sin(time) * 60,
+      radius * 0.85,
+      "rgba(135, 20, 255, 0.16)"
+    );
+
+    // Magenta
+    drawBlob(
+      x + 110 + Math.sin(time * 0.6) * 70,
+      y - 70 + Math.cos(time * 0.9) * 65,
+      radius * 0.7,
+      "rgba(255, 15, 100, 0.13)"
+    );
+
+    // Acid blue / cyan
+    drawBlob(
+      x + Math.cos(time) * 120,
+      y + Math.sin(time * 0.5) * 100,
+      radius * 0.55,
+      "rgba(0, 180, 255, 0.12)"
+    );
+
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = "source-over";
+
+    requestAnimationFrame(animate);
+  }
+
+  resize();
+  animate();
+
+})();
+
 
