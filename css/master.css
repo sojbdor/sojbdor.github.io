@@ -1706,7 +1706,7 @@ body,
 
 /* Page courante : la ligne reste affichée */
 .menu > a.active {
-  color: var(--accent);
+  color: var(--white);
 }
 
 .menu > a.active::after {
