@@ -1703,7 +1703,6 @@ body,
   background: var(--white);
   transform: scaleX(0);
   transform-origin: left center;
-  transition: transform 0.3s ease;
   pointer-events: none;
 }
 
