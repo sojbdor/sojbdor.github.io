@@ -1678,3 +1678,59 @@ body,
     line-height: 1.4;
   }
 }
+
+/* ==========================================================
+   LIGNE SOUS LE LIEN DU MENU (page active + survol)
+   ========================================================== */
+
+/* Les liens (sauf le logo) occupent toute la hauteur du menu,
+   pour que la ligne vienne se poser sur la bordure grise. */
+.menu > a:not(:first-child) {
+  position: relative;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+}
+
+/* La ligne : même largeur que le mot, invisible par défaut */
+.menu > a:not(:first-child)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;              /* = largeur exacte du texte */
+  bottom: -9px;          /* = padding-bottom du .menu : touche la bordure */
+  height: 3px;
+  background: var(--white);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.3s ease;
+  pointer-events: none;
+}
+
+/* Apparition au survol, disparition quand la souris part */
+.menu > a:not(:first-child):hover::after {
+  transform: scaleX(1);
+}
+
+/* Page courante : la ligne reste affichée */
+.menu > a.active {
+  color: var(--white);
+}
+
+.menu > a.active::after {
+  transform: scaleX(1);
+}
+
+/* Smartphone : le menu passe sur plusieurs lignes,
+   la ligne se place simplement sous le mot */
+@media (max-width: 768px) {
+  .menu > a:not(:first-child) {
+    align-self: auto;
+    display: block;
+  }
+
+  .menu > a:not(:first-child)::after {
+    bottom: 0;
+    height: 2px;
+  }
+}
