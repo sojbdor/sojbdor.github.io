@@ -157,7 +157,6 @@ h6 {
   font-family: var(--font-menu);
   font-size: 13px;
   letter-spacing: 0.08em;
-  border-bottom: 3px solid #333;
   padding-bottom: 9px;
   line-height: 1.4;
   text-transform: uppercase;
@@ -200,7 +199,6 @@ h6 {
 
 .menu > a:first-child img {
   display: block;
-
   width: 180px !important;
   height: auto !important;
   max-width: 100% !important;
