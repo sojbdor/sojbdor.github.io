@@ -362,6 +362,10 @@ h6 {
   font-weight: bold;
 }
 
+em {
+  color: var(--accent);
+}
+
 /* Liens */
 
 .menu2 a,
