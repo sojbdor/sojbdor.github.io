@@ -37,8 +37,7 @@
   --line: #444;
   --gutter: 2.3%;
   --header-height: 60px;
-  --font-body: "UniversNextProCondensed", sans-serif;
-  --font-size-body: 15px;
+  --font-body: "CommitMono", monospace;
   --font-h2: "Future", sans-serif;
   --font-menu: "Future", sans-serif;
   --title-color: #ccc;
@@ -63,11 +62,10 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
-  font-size: var(--font-size-body);
+  font-size: 13px;
   line-height: 1.5;
   max-width: 100%;
-  overflow-x: hidden;  
-
+  overflow-x: hidden;
 }
 
 img,
@@ -123,8 +121,8 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: var(--font-body)!important;
-  font-size: var(--font-size-body)!important;
+  font-family: var(--font-menu) !important;
+  font-size: 13px !important;
   font-style: italic;
   font-weight: 300;
   letter-spacing: var(--title-letter-spacing);
@@ -154,8 +152,8 @@ h6 {
   padding: 10px var(--gutter);
   box-sizing: border-box;
   background: var(--bg);
-  font-family: var(--font-body);
-  font-size: var(--font-size-body);
+  font-family: var(--font-menu);
+  font-size: 13px;
   letter-spacing: 0.08em;
   border-bottom: 3px solid #333;
   padding-bottom: 9px;
@@ -292,8 +290,7 @@ h6 {
 /* Colonne gauche */
 
 .menu2 {
-  font-family: var(--font-body);
-  font-size: var(--font-size-body);  grid-column: 1;
+  grid-column: 1;
   grid-row: 1;
   width: 100%;
   min-width: 0;
@@ -302,8 +299,6 @@ h6 {
 /* Colonne centrale */
 
 .main {
-  font-family: var(--font-body);
-  font-size: var(--font-size-body);
   grid-column: 2;
   grid-row: 1;
   width: 100%;
@@ -314,8 +309,6 @@ h6 {
 /* Colonne droite */
 
 .menu3 {
-  font-family: var(--font-body);
-  font-size: var(--font-size-body);
   grid-column: 3;
   grid-row: 1;
   width: 100%;
@@ -330,8 +323,8 @@ h6 {
 .main,
 .menu3 {
   font-family: var(--font-body);
-  font-size: var(--font-size-body);
-  font-weight: 400;
+  font-size: 13px;
+  font-weight: 300;
   font-style: normal;
   text-align: justify;
   line-height: 1.4;
@@ -439,7 +432,7 @@ em {
 
 .menu3-bio {
   font-family: var(--font-body);
-  font-size: var(--font-size-body);
+  font-size: 13px;
   font-weight: 300;
   font-style: normal;
   line-height: 1.5;
@@ -474,12 +467,12 @@ em {
   border-bottom: 1px solid #292929;
   color: var(--text);
   font-family: var(--font-body);
-  font-size: var(--font-size-body);
+  font-size: 12px;
   line-height: 1.5;
   cursor: pointer;
   transition:
-  color 0.2s ease,
-  background 0.2s ease;
+    color 0.2s ease,
+    background 0.2s ease;
 }
 
 .track:hover {
@@ -727,7 +720,6 @@ em {
 
 .musicworks-page .album {
   display: block;
-  font-size: 13px;
   width: 100%;
   min-width: 0;
   margin: 0;
@@ -780,8 +772,8 @@ em {
   margin: 0;
   padding: 0;
   font-family: var(--font-body);
-  font-size: var(--font-size-body);
-  font-weight: 400;
+  font-size: 12px;
+  font-weight: 300;
   line-height: 1.55;
   text-align: left;
   color: var(--text);
