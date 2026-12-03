@@ -1726,3 +1726,18 @@ body,
     height: 2px;
   }
 }
+
+/* Pied de page de l'accueil : un seul visible selon l'écran */
+.footer-mobile {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .main .site-footer {
+    display: none;
+  }
+
+  .footer-mobile {
+    display: block;
+  }
+}
