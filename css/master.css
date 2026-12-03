@@ -1273,12 +1273,25 @@ body,
    Works), les titres sous les pochettes restent en 11px.
    ========================================================== */
 
+/* ==========================================================
+   22. RELEASES — TYPOGRAPHIE IDENTIQUE À L'INDEX
+   ========================================================== */
+
+/* Titres des albums */
+
 .album-page:not(.musicworks-page) .album-heading h2 {
-  font-size: 11px !important;
+  font-family: var(--font-h2) !important;
+  font-size: 13px !important;
+  font-style: italic;
+  font-weight: 300;
+  letter-spacing: var(--title-letter-spacing);
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: var(--title-color);
   margin: 0;
 }
 
-/* Espacement titre et bouton (harmonisé avec Music Works) */
+/* En-tête des albums */
 
 .album-page:not(.musicworks-page) .album-heading {
   display: flex;
@@ -1288,11 +1301,11 @@ body,
   margin: 10px 0 8px;
 }
 
-/* Bouton + */
+/* Bouton déroulant */
 
 .album-page:not(.musicworks-page) .album-toggle {
   font-family: var(--font-body);
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 300;
   color: #999;
   padding: 2px 4px;
@@ -1306,30 +1319,20 @@ body,
   color: white;
 }
 
-/* Informations déroulantes */
+/* Descriptions */
 
 .album-page:not(.musicworks-page) .album-details .album-info {
   font-family: var(--font-body);
-  font-size: 11px;
+  font-size: var(--font-size-body);
   font-weight: 300;
-  line-height: 1.55;
-  text-align: left;
-  color: #aaa;
+  line-height: 1.5;
+  text-align: justify;
+  color: var(--text);
   margin: 0 0 10px;
   padding: 0;
 }
 
-/* Liens dans les descriptions */
-
-.album-page:not(.musicworks-page) .album-details a {
-  color: #ccc;
-}
-
-.album-page:not(.musicworks-page) .album-details a:hover {
-  color: white;
-}
-
-/* Masquer les détails fermés */
+/* Détails fermés */
 
 .album-page:not(.musicworks-page) .album-details[hidden] {
   display: none !important;
