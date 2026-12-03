@@ -1564,13 +1564,16 @@ body,
 }
 
 
-/* SUKKUBE — COUCHE COULEUR SOURIS */
+
+/* ==================================================
+   SUKKUBE — FLUID COLOR CANVAS
+   ================================================== */
 
 #sukkube-cursor-effect {
   position: fixed;
   inset: 0;
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
+  height: 100%;
   display: block;
   z-index: 999;
   pointer-events: none;
@@ -1578,13 +1581,14 @@ body,
   mix-blend-mode: screen;
 }
 
-/* Le menu reste au-dessus de l'effet */
+/* Menu toujours au-dessus */
 .menu {
   z-index: 1000;
 }
 
+/* Désactivation tactile */
 @media (hover: none), (pointer: coarse) {
   #sukkube-cursor-effect {
-    display: none;
+    display: none !important;
   }
 }
