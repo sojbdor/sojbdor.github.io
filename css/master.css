@@ -401,10 +401,9 @@ em {
    ========================================================== */
 
 .menu3-header {
-  margin: 0 0 12px;
+  margin: 0 0 13px;
   color: var(--white);
-  font-family: var(--font-body);
-  font-size: var(--font-size-body);
+  font-family: var(--font-h2);
   letter-spacing: 0.1em;
 }
 
@@ -445,7 +444,7 @@ em {
   border-bottom: 1px solid #292929;
   color: var(--text);
   font-family: var(--font-body);
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.5;
   cursor: pointer;
   transition:
