@@ -1750,7 +1750,7 @@ body,
 
   .menu > a:not(:first-child)::after {
     bottom: 0;
-    height: 2px;
+    height: 1px;
   }
 }
 
