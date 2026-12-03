@@ -1409,23 +1409,18 @@ body,
     top: 0 !important;
     left: 0 !important;
     right: 0 !important;
-
     display: flex !important;
     flex-direction: row !important;
     flex-wrap: wrap !important;
     justify-content: center !important;
     align-items: center !important;
-
     width: 100% !important;
     height: auto !important;
     min-height: 0 !important;
-
     padding: 10px 12px !important;
     margin: 0 !important;
     gap: 5px 16px !important;
-
     box-sizing: border-box !important;
-
     overflow: visible !important;
   }
 
@@ -1699,7 +1694,7 @@ body,
   left: 0;
   right: 0;              /* = largeur exacte du texte */
   bottom: -9px;          /* = padding-bottom du .menu : touche la bordure */
-  height: 3px;
+  height: 1px;
   background: var(--white);
   transform: scaleX(0);
   transform-origin: left center;
