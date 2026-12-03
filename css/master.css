@@ -487,6 +487,45 @@ em {
   overflow-wrap: anywhere;
 }
 
+/* ==================================================
+   SUKKUBE — ICÔNES PLAY / PAUSE
+   ================================================== */
+
+.track-play {
+  display: inline-flex;
+  flex: 0 0 14px;
+  width: 14px;
+  height: 20px;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+  position: relative;
+}
+
+/* Icône PLAY */
+.track-play::before {
+  content: "";
+  display: block;
+  width: 0;
+  height: 0;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 7px solid currentColor;
+}
+
+/* Icône PAUSE */
+.track-play.is-playing::before {
+  width: 8px;
+  height: 10px;
+  border: none;
+  background:
+    linear-gradient(
+      to right,
+      currentColor 0 3px,
+      transparent 3px 5px,
+      currentColor 5px 8px
+    );
+}
 
 /* ==========================================================
    10. GRILLE DE PHOTOS GÉNÉRALE
