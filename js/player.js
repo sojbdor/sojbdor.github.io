@@ -1,12 +1,10 @@
- <script>
-    function anti_clic() {
+ function anti_clic() {
       alert(
         "These photos are copyrighted by their respective owners. All rights reserved. Unauthorized use prohibited."
       );
       return false;
     }
-  </script>
-    
+
 /* ==================================================
    SUKKUBE — SOUNDCLOUD PLAYER
    ================================================== */
