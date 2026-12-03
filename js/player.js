@@ -46,9 +46,9 @@
 
       element.classList.toggle("active", isActive);
 
-      if (icon) {
-        icon.textContent = isActive ? "▶" : "▷";
-      }
+     if (icon) {
+  icon.classList.toggle("is-playing", isActive);
+}
 
       if (isActive) {
         element.setAttribute("aria-current", "true");
@@ -86,7 +86,7 @@
   function renderPlaylist() {
     playlistElement.replaceChildren();
 
-    if (tracks.length === 0) {
+      if (tracks.length === 0) {
       const message = document.createElement("div");
       message.className = "loading";
       message.textContent = "Aucun morceau disponible.";
@@ -102,7 +102,7 @@
 
       const icon = document.createElement("span");
       icon.className = "track-play";
-      icon.textContent = "▷";
+      icon.setAttribute("aria-hidden", "true");
       icon.setAttribute("aria-hidden", "true");
 
       const number = document.createElement("span");
