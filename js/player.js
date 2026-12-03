@@ -247,31 +247,36 @@
   });
 })();
 
-/* ==========================================================
-   SUKKUBE — FLUID MOUSE COLOR EFFECT
-   ========================================================== */
+
+
+/* ==================================================
+   SUKKUBE — FLUID COLOR MOUSE EFFECT
+   Electric blue / Violet / Magenta / Cyan
+   Optimized Canvas animation
+   ================================================== */
 
 (function () {
   "use strict";
 
-  // Vérifie que l'appareil possède une souris
+  // Désactivation sur les appareils tactiles
   if (window.matchMedia("(hover: none), (pointer: coarse)").matches) {
     return;
   }
 
-  // Évite de créer plusieurs canvas
+  // Éviter les doublons
   if (document.getElementById("sukkube-cursor-effect")) {
     return;
   }
 
-  // Création du canvas
   const canvas = document.createElement("canvas");
   canvas.id = "sukkube-cursor-effect";
   canvas.setAttribute("aria-hidden", "true");
 
   document.body.appendChild(canvas);
 
-  const ctx = canvas.getContext("2d");
+  const ctx = canvas.getContext("2d", {
+    alpha: true
+  });
 
   if (!ctx) {
     canvas.remove();
@@ -281,8 +286,10 @@
   let width = 0;
   let height = 0;
   let dpr = 1;
+  let animationId = null;
   let time = 0;
   let opacity = 0;
+  let pageVisible = !document.hidden;
 
   const mouse = {
     x: window.innerWidth / 2,
@@ -292,124 +299,216 @@
     active: false
   };
 
-  // Adaptation à la taille de l'écran
+  /* ------------------------------------------
+     DIMENSIONS
+     ------------------------------------------ */
+
   function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 
     width = window.innerWidth;
     height = window.innerHeight;
 
-    canvas.width = width * dpr;
-    canvas.height = height * dpr;
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+
+    canvas.style.width = width + "px";
+    canvas.style.height = height + "px";
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
-  window.addEventListener("resize", resize);
+  window.addEventListener("resize", resize, {
+    passive: true
+  });
 
-  // Détection de la souris
+  /* ------------------------------------------
+     MOUVEMENT DE LA SOURIS
+     ------------------------------------------ */
+
   window.addEventListener("pointermove", function (event) {
     if (event.pointerType !== "mouse") return;
 
     mouse.targetX = event.clientX;
     mouse.targetY = event.clientY;
     mouse.active = true;
-  });
 
-  window.addEventListener("blur", function () {
-    mouse.active = false;
+    startAnimation();
+  }, {
+    passive: true
   });
 
   document.addEventListener("mouseleave", function () {
     mouse.active = false;
   });
 
-  // Dessin d'un halo coloré
-  function drawBlob(x, y, radius, color) {
+  window.addEventListener("blur", function () {
+    mouse.active = false;
+  });
+
+  window.addEventListener("focus", function () {
+    if (!document.hidden) {
+      startAnimation();
+    }
+  });
+
+  document.addEventListener("visibilitychange", function () {
+    pageVisible = !document.hidden;
+
+    if (pageVisible) {
+      startAnimation();
+    } else {
+      stopAnimation();
+    }
+  });
+
+  /* ------------------------------------------
+     HALO LIQUIDE
+     ------------------------------------------ */
+
+  function drawBlob(x, y, radius, rgb, intensity) {
     const gradient = ctx.createRadialGradient(
       x, y, 0,
       x, y, radius
     );
 
-    gradient.addColorStop(0, color);
-    gradient.addColorStop(0.25, color.replace("ALPHA", "0.12"));
-    gradient.addColorStop(0.6, color.replace("ALPHA", "0.035"));
-    gradient.addColorStop(1, "rgba(0,0,0,0)");
+    gradient.addColorStop(
+      0,
+      "rgba(" + rgb + "," + intensity + ")"
+    );
+
+    gradient.addColorStop(
+      0.22,
+      "rgba(" + rgb + "," + (intensity * 0.55) + ")"
+    );
+
+    gradient.addColorStop(
+      0.55,
+      "rgba(" + rgb + "," + (intensity * 0.15) + ")"
+    );
+
+    gradient.addColorStop(
+      1,
+      "rgba(" + rgb + ",0)"
+    );
 
     ctx.fillStyle = gradient;
+
     ctx.beginPath();
     ctx.arc(x, y, radius, 0, Math.PI * 2);
     ctx.fill();
   }
 
-  // Animation
+  /* ------------------------------------------
+     ANIMATION
+     ------------------------------------------ */
+
   function animate() {
+    animationId = null;
+
+    if (!pageVisible) return;
+
     ctx.clearRect(0, 0, width, height);
 
-    // Inertie du mouvement
-    mouse.x += (mouse.targetX - mouse.x) * 0.055;
-    mouse.y += (mouse.targetY - mouse.y) * 0.055;
+    // Mouvement fluide avec inertie
+    mouse.x += (mouse.targetX - mouse.x) * 0.065;
+    mouse.y += (mouse.targetY - mouse.y) * 0.065;
 
-    // Apparition et disparition progressive
-    opacity += ((mouse.active ? 1 : 0) - opacity) * 0.035;
+    // Apparition / disparition progressive
+    opacity += ((mouse.active ? 1 : 0) - opacity) * 0.045;
 
     time += 0.012;
 
     const x = mouse.x;
     const y = mouse.y;
 
-    const radius = Math.min(width, height) * 0.55;
+    const baseRadius = Math.min(width, height) * 0.42;
 
-    ctx.globalAlpha = opacity;
     ctx.globalCompositeOperation = "screen";
+    ctx.globalAlpha = opacity;
 
-    // Bleu électrique
+    // BLEU ÉLECTRIQUE
     drawBlob(
       x + Math.sin(time) * 65,
       y + Math.cos(time * 0.8) * 55,
-      radius,
-      "rgba(20, 55, 255, ALPHA)"
+      baseRadius,
+      "20,55,255",
+      0.16
     );
 
-    // Violet
+    // VIOLET
     drawBlob(
       x - 95 + Math.cos(time * 0.7) * 80,
       y + 75 + Math.sin(time) * 65,
-      radius * 0.9,
-      "rgba(135, 20, 255, ALPHA)"
+      baseRadius * 0.85,
+      "135,20,255",
+      0.13
     );
 
-    // Magenta
+    // MAGENTA
     drawBlob(
       x + 110 + Math.sin(time * 0.6) * 75,
       y - 70 + Math.cos(time * 0.9) * 70,
-      radius * 0.75,
-      "rgba(255, 15, 110, ALPHA)"
+      baseRadius * 0.75,
+      "255,15,110",
+      0.10
     );
 
-    // Cyan
+    // CYAN
     drawBlob(
       x + Math.cos(time * 0.8) * 130,
       y + Math.sin(time * 0.5) * 100,
-      radius * 0.65,
-      "rgba(0, 190, 255, ALPHA)"
+      baseRadius * 0.65,
+      "0,190,255",
+      0.11
     );
 
-    // Halo central
+    // HALO CENTRAL
     drawBlob(
       x,
       y,
-      radius * 0.45,
-      "rgba(90, 50, 255, ALPHA)"
+      baseRadius * 0.42,
+      "90,50,255",
+      0.15
     );
 
     ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = "source-over";
 
-    requestAnimationFrame(animate);
+    // Continuer tant que le halo est visible
+    if (
+      mouse.active ||
+      opacity > 0.005 ||
+      Math.abs(mouse.targetX - mouse.x) > 0.5 ||
+      Math.abs(mouse.targetY - mouse.y) > 0.5
+    ) {
+      animationId = requestAnimationFrame(animate);
+    }
   }
 
+  /* ------------------------------------------
+     GESTION DES ANIMATIONS
+     ------------------------------------------ */
+
+  function startAnimation() {
+    if (!pageVisible || animationId !== null) return;
+
+    animationId = requestAnimationFrame(animate);
+  }
+
+  function stopAnimation() {
+    if (animationId !== null) {
+      cancelAnimationFrame(animationId);
+      animationId = null;
+    }
+  }
+
+  /* ------------------------------------------
+     INITIALISATION
+     ------------------------------------------ */
+
   resize();
-  animate();
+
+  startAnimation();
 
 })();
