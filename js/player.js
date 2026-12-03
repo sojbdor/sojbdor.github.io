@@ -279,3 +279,30 @@ function anti_clic() {
     });
   });
 })();
+
+/* ==================================================
+   SUKKUBE — LIEN ACTIF DU MENU
+   ================================================== */
+
+(function () {
+  "use strict";
+
+  document.addEventListener("DOMContentLoaded", function () {
+    const getPage = function (path) {
+      return path.split("/").pop() || "index.html";
+    };
+
+    const current = getPage(window.location.pathname);
+
+    document
+      .querySelectorAll(".menu > a:not(:first-child)")
+      .forEach(function (link) {
+        const page = getPage(new URL(link.href).pathname);
+
+        if (page === current) {
+          link.classList.add("active");
+          link.setAttribute("aria-current", "page");
+        }
+      });
+  });
+})();
