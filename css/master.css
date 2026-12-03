@@ -113,9 +113,8 @@ h2 + .ma-ligne {
 
 /* ==========================================================
    4. TITRES UNIFIÉS
-   Tous les titres : Future italique, 13px, majuscules.
-   Exception conservée : les titres sous les pochettes
-   de la page Releases restent en 11px (voir section 22).
+Tous les titres, y compris ceux de la page Releases,
+utilisent la même typographie.
    ========================================================== */
 
 h1,
@@ -652,7 +651,8 @@ em {
   background: transparent;
   color: #999;
   font-family: var(--font-body);
-  font-size: var(--font-size-body);  font-weight: 300;
+  font-size: var(--font-size-body);  
+  font-weight: 300;
   line-height: 1;
 
   cursor: pointer;
@@ -789,7 +789,7 @@ em {
   margin: 0;
   padding: 0;
   font-family: var(--font-body);
-  font-size: 12px;
+  font-size: var(--font-size-body);
   font-weight: 300;
   line-height: 1.55;
   text-align: left;
