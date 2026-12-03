@@ -1540,3 +1540,99 @@ body,
 .menu3-bio {
   text-align: justify;
 }
+
+/* ==================================================
+   SUKKUBE — MINIMAL PLAY ICON
+   ================================================== */
+
+.track {
+  align-items: center;
+}
+
+.track-play {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 22px;
+  width: 22px;
+  height: 24px;
+  color: #888;
+}
+
+/* Triangle Play */
+
+.track-play::before {
+  content: "";
+  display: block;
+  width: 0;
+  height: 0;
+
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 7px solid currentColor;
+
+  margin-left: 2px;
+
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+/* Morceau actif : deux barres Pause */
+
+.track-play.is-playing::before {
+  width: 3px;
+  height: 11px;
+  border: none;
+  background: currentColor;
+  box-shadow: 5px 0 0 currentColor;
+  margin-left: -5px;
+}
+
+/* Survol ordinateur */
+
+.track:hover .track-play {
+  color: #fff;
+}
+
+.track.active .track-play {
+  color: var(--accent);
+}
+
+/* Smartphone */
+
+@media (max-width: 700px) {
+
+  .track {
+    align-items: center;
+    min-height: 46px;
+    padding: 10px 4px;
+    gap: 10px;
+  }
+
+  .track-play {
+    flex: 0 0 28px;
+    width: 28px;
+    height: 28px;
+  }
+
+  .track-play::before {
+    border-top-width: 5px;
+    border-bottom-width: 5px;
+    border-left-width: 8px;
+  }
+
+  .track-play.is-playing::before {
+    width: 3px;
+    height: 12px;
+  }
+
+  .track-number {
+    flex: 0 0 20px;
+    font-size: 11px;
+  }
+
+  .track-title {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+}
