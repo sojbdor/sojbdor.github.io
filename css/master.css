@@ -61,9 +61,10 @@ body {
   margin: 0;
   padding: calc(var(--header-height) + 18px) var(--gutter) 24px;
   background: var(--bg);
+
   color: var(--text);
   font-family: var(--font-body);
-  font-size: 13px;
+  font-size: var(--font-size-body);
   line-height: 1.5;
   max-width: 100%;
   overflow-x: hidden;
@@ -122,8 +123,8 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: var(--font-menu) !important;
-  font-size: 13px !important;
+  font-family: var(--font-body)!important;
+  font-size: var(--font-size-body)!important;
   font-style: italic;
   font-weight: 300;
   letter-spacing: var(--title-letter-spacing);
@@ -278,9 +279,9 @@ h6 {
 .layout-columns {
   display: grid;
   grid-template-columns:
-    minmax(0, 26fr)
-    minmax(0, 40fr)
-    minmax(0, 26fr);
+    minmax(0, 20fr)
+    minmax(0, 38fr)
+    minmax(0, 30fr);
 
   column-gap: 0.5%;
   row-gap: 28px;
@@ -324,7 +325,7 @@ h6 {
 .main,
 .menu3 {
   font-family: var(--font-body);
-  font-size: 13px;
+  font-size: var(--font-size-body);
   font-weight: 300;
   font-style: normal;
   text-align: justify;
@@ -350,6 +351,7 @@ h6 {
 
 .main em {
   font-family: var(--font-body);
+  font-size: var(--font-size-body);
   color: var(--accent);
 }
 
@@ -394,31 +396,6 @@ em {
   max-width: 100%;
 }
 
-
-/* ==========================================================
-   8. BOUTON BOOKING
-   ========================================================== */
-
-.sukkube-booking-button {
-  display: inline-block;
-  font-family: var(--font-menu);
-  font-size: 13px;
-  padding: 6px 12px;
-  color: var(--white);
-  text-decoration: none;
-  transition:
-    color 0.1s ease,
-    background 0.1s ease,
-    border-color 0.1s ease;
-}
-
-.sukkube-booking-button:hover {
-  color: var(--bg);
-  background: var(--white);
-  border-color: var(--white);
-}
-
-
 /* ==========================================================
    9. RELEASES ET LECTEUR SOUNDCLOUD
    ========================================================== */
@@ -427,13 +404,13 @@ em {
   margin: 0 0 12px;
   color: var(--white);
   font-family: var(--font-body);
-  font-size: 13px;
+  font-size: var(--font-size-body);
   letter-spacing: 0.1em;
 }
 
 .menu3-bio {
   font-family: var(--font-body);
-  font-size: 13px;
+  font-size: var(--font-size-body);
   font-weight: 300;
   font-style: normal;
   line-height: 1.5;
@@ -635,8 +612,8 @@ em {
   margin: 0;
   background: transparent;
   color: #999;
-  font-size: 16px;
-  font-weight: 300;
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);  font-weight: 300;
   line-height: 1;
 
   cursor: pointer;
