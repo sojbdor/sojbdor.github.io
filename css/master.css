@@ -8,7 +8,7 @@
    ========================================================== */
 
 @font-face {
-  font-family: "CommitMono";
+  font-family: "Univers Next", sans-serif;
   src: url("../fonts/CommitMono.otf") format("opentype");
   font-weight: 300;
   font-style: normal;
@@ -37,7 +37,7 @@
   --line: #444;
   --gutter: 2.3%;
   --header-height: 60px;
-  --font-body: "CommitMono", monospace;
+  --font-body: "Univers Next", sans-serif;
   --font-h2: "Future", sans-serif;
   --font-menu: "Future", sans-serif;
   --title-color: #ccc;
