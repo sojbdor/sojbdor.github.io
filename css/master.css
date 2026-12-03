@@ -1564,3 +1564,37 @@ body,
 }
 
 
+/* ==========================================================
+   SUKKUBE — INTERACTION COULEUR SOURIS
+   Couche indépendante : ne modifie pas la mise en page
+   ========================================================== */
+
+#sukkube-cursor-effect {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 1;
+  mix-blend-mode: screen;
+}
+
+/* Le contenu reste exactement à sa place, devant l'effet */
+.layout-columns {
+  position: relative;
+  z-index: 1;
+}
+
+/* Le menu conserve son positionnement fixe */
+.menu {
+  z-index: 1000;
+}
+
+/* Pas d'effet sur les appareils tactiles */
+@media (hover: none), (pointer: coarse) {
+  #sukkube-cursor-effect {
+    display: none;
+  }
+}
