@@ -37,47 +37,59 @@
      Afficher le morceau actif
      ------------------------------------------ */
 
-  function updateActiveTrack() {
-    const elements = playlistElement.querySelectorAll(".track");
+function updateActiveTrack() {
+  const elements = playlistElement.querySelectorAll(".track");
 
-    elements.forEach(function (element, index) {
-      const icon = element.querySelector(".track-play");
-      const isActive = index === currentTrack;
+  elements.forEach(function (element, index) {
+    const icon = element.querySelector(".track-play");
+    const isActive = index === currentTrack;
 
-      element.classList.toggle("active", isActive);
+    element.classList.toggle("active", isActive);
 
-     if (icon) {
-  icon.classList.toggle("is-playing", isActive);
+    if (icon) {
+      icon.classList.toggle("is-playing", isActive && !isPaused);
+    }
+
+    if (isActive) {
+      element.setAttribute("aria-current", "true");
+    } else {
+      element.removeAttribute("aria-current");
+    }
+  });
 }
-
-      if (isActive) {
-        element.setAttribute("aria-current", "true");
-      } else {
-        element.removeAttribute("aria-current");
-      }
-    });
-  }
 
   /* ------------------------------------------
      Lancer un morceau
      ------------------------------------------ */
 
-  function playTrack(index) {
-    if (!ready) return;
-    if (!Number.isInteger(index)) return;
-    if (index < 0 || index >= tracks.length) return;
+function playTrack(index) {
+  if (!ready) return;
+  if (!Number.isInteger(index)) return;
+  if (index < 0 || index >= tracks.length) return;
 
-    const sound = tracks[index];
+  const sound = tracks[index];
 
-    // Ne pas lancer les entrées sans titre.
-    if (!sound || !sound.title) return;
+  if (!sound || !sound.title) return;
 
-    currentTrack = index;
-    updateActiveTrack();
-
-    widget.skip(index);
-    widget.play();
+  // Si on clique sur le morceau déjà sélectionné
+  if (index === currentTrack) {
+    widget.isPaused(function (paused) {
+      if (paused) {
+        widget.play();
+      } else {
+        widget.pause();
+      }
+    });
+    return;
   }
+
+  // Sinon, lancer le nouveau morceau
+  currentTrack = index;
+  updateActiveTrack();
+
+  widget.skip(index);
+  widget.play();
+}
 
   /* ------------------------------------------
      Construire la playlist
