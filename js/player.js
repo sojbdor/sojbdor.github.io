@@ -1,9 +1,10 @@
- function anti_clic() {
-      alert(
-        "These photos are copyrighted by their respective owners. All rights reserved. Unauthorized use prohibited."
-      );
-      return false;
-    }
+
+function anti_clic() {
+  alert(
+    "These photos are copyrighted by their respective owners. All rights reserved. Unauthorized use prohibited."
+  );
+  return false;
+}
 
 /* ==================================================
    SUKKUBE — SOUNDCLOUD PLAYER
@@ -38,59 +39,61 @@
      Afficher le morceau actif
      ------------------------------------------ */
 
-function updateActiveTrack() {
-  const elements = playlistElement.querySelectorAll(".track");
+  function updateActiveTrack() {
+    const elements = playlistElement.querySelectorAll(".track");
 
-  elements.forEach(function (element, index) {
-    const icon = element.querySelector(".track-play");
-    const isActive = index === currentTrack;
+    elements.forEach(function (element, index) {
+      const icon = element.querySelector(".track-play");
+      const isActive = index === currentTrack;
 
-    element.classList.toggle("active", isActive);
+      element.classList.toggle("active", isActive);
 
-    if (icon) {
-      icon.classList.toggle("is-playing", isActive && !isPaused);
-    }
+      if (icon) {
+        icon.classList.toggle("is-playing", isActive && !isPaused);
+      }
 
-    if (isActive) {
-      element.setAttribute("aria-current", "true");
-    } else {
-      element.removeAttribute("aria-current");
-    }
-  });
-}
-
-  /* ------------------------------------------
-     Lancer un morceau
-     ------------------------------------------ */
-
-function playTrack(index) {
-  if (!ready) return;
-  if (!Number.isInteger(index)) return;
-  if (index < 0 || index >= tracks.length) return;
-
-  const sound = tracks[index];
-
-  if (!sound || !sound.title) return;
-
-  // Si on clique sur le morceau déjà sélectionné
-  if (index === currentTrack) {
-    widget.isPaused(function (paused) {
-      if (paused) {
-        widget.play();
+      if (isActive) {
+        element.setAttribute("aria-current", "true");
       } else {
-        widget.pause();
+        element.removeAttribute("aria-current");
       }
     });
-    return;
   }
 
-  // Sinon, lancer le nouveau morceau
-  currentTrack = index;
-  updateActiveTrack();
+  /* ------------------------------------------
+     Lancer ou mettre en pause un morceau
+     ------------------------------------------ */
 
-  widget.skip(index);
-  widget.play();
-}
+  function playTrack(index) {
+    if (!ready) return;
+    if (!Number.isInteger(index)) return;
+    if (index < 0 || index >= tracks.length) return;
+
+    const sound = tracks[index];
+
+    if (!sound || !sound.title) return;
+
+    // Si on clique sur le morceau déjà sélectionné :
+    // lecture = pause, pause = lecture.
+    if (index === currentTrack) {
+      widget.isPaused(function (paused) {
+        if (paused) {
+          widget.play();
+        } else {
+          widget.pause();
+        }
+      });
+      return;
+    }
+
+    // Sinon, lancer le nouveau morceau.
+    currentTrack = index;
+    isPaused = false;
+    updateActiveTrack();
+
+    widget.skip(index);
+    widget.play();
+  }
 
   /* ------------------------------------------
      Construire la playlist
@@ -99,15 +102,15 @@ function playTrack(index) {
   function renderPlaylist() {
     playlistElement.replaceChildren();
 
-      if (tracks.length === 0) {
+    if (tracks.length === 0) {
       const message = document.createElement("div");
       message.className = "loading";
       message.textContent = "Aucun morceau disponible.";
       playlistElement.appendChild(message);
       return;
     }
-      
-      tracks.slice(0, 5).forEach(function (sound, index) {
+
+    tracks.slice(0, 5).forEach(function (sound, index) {
       const track = document.createElement("div");
       track.className = "track";
       track.setAttribute("role", "button");
@@ -115,7 +118,6 @@ function playTrack(index) {
 
       const icon = document.createElement("span");
       icon.className = "track-play";
-      icon.setAttribute("aria-hidden", "true");
       icon.setAttribute("aria-hidden", "true");
 
       const number = document.createElement("span");
@@ -174,28 +176,34 @@ function playTrack(index) {
       console.log(
         "SUKKUBE : " + tracks.length + " morceaux récupérés."
       );
-    });
 
-    // Si une lecture a déjà commencé, repérer le morceau.
-    widget.getCurrentSound(function (sound) {
-      if (!sound) return;
+      // Identifier le morceau courant une fois la playlist chargée.
+      widget.getCurrentSound(function (sound) {
+        if (!sound) return;
 
-      const index = tracks.findIndex(function (track) {
-        return track && track.id === sound.id;
+        const index = tracks.findIndex(function (track) {
+          return track && track.id === sound.id;
+        });
+
+        if (index !== -1) {
+          currentTrack = index;
+
+          widget.isPaused(function (paused) {
+            isPaused = paused;
+            updateActiveTrack();
+          });
+        }
       });
-
-      if (index !== -1) {
-        currentTrack = index;
-        updateActiveTrack();
-      }
     });
   });
 
   /* ------------------------------------------
-     Synchroniser la sélection avec SoundCloud
+     Synchroniser la lecture avec SoundCloud
      ------------------------------------------ */
 
   widget.bind(SC.Widget.Events.PLAY, function () {
+    isPaused = false;
+
     widget.getCurrentSound(function (sound) {
       if (!sound) return;
 
@@ -205,9 +213,19 @@ function playTrack(index) {
 
       if (index !== -1) {
         currentTrack = index;
-        updateActiveTrack();
       }
+
+      updateActiveTrack();
     });
+  });
+
+  /* ------------------------------------------
+     Synchroniser la pause avec SoundCloud
+     ------------------------------------------ */
+
+  widget.bind(SC.Widget.Events.PAUSE, function () {
+    isPaused = true;
+    updateActiveTrack();
   });
 
   /* ------------------------------------------
@@ -215,6 +233,8 @@ function playTrack(index) {
      ------------------------------------------ */
 
   widget.bind(SC.Widget.Events.FINISH, function () {
+    isPaused = true;
+
     if (currentTrack >= 0 && currentTrack < tracks.length - 1) {
       playTrack(currentTrack + 1);
     } else {
@@ -224,16 +244,6 @@ function playTrack(index) {
   });
 
 })();
-
-widget.bind(SC.Widget.Events.PAUSE, function () {
-  isPaused = true;
-  updateActiveTrack();
-});
-
-widget.bind(SC.Widget.Events.PLAY, function () {
-  isPaused = false;
-  updateActiveTrack();
-});
 
 /* ==================================================
    SUKKUBE — NEWSLETTER POPUP
@@ -248,20 +258,20 @@ widget.bind(SC.Widget.Events.PLAY, function () {
 
     if (!popup) return;
 
-    // Afficher une seule fois par session
+    // Afficher une seule fois par session.
     if (!sessionStorage.getItem("newsletter-popup-shown")) {
       popup.showModal();
       sessionStorage.setItem("newsletter-popup-shown", "true");
     }
 
-    // Fermer la pop-up
+    // Fermer la pop-up.
     if (closeBtn) {
       closeBtn.addEventListener("click", function () {
         popup.close();
       });
     }
 
-    // Fermer en cliquant à l'extérieur
+    // Fermer en cliquant à l'extérieur.
     popup.addEventListener("click", function (event) {
       if (event.target === popup) {
         popup.close();
