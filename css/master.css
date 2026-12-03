@@ -10,7 +10,7 @@
 @font-face {
   font-family: "UniversNextProCondensed";
   src: url("../fonts/UniversNextProCondensed.ttf") format("truetype");
-  font-weight: 400;
+  font-weight: 300;
   font-style: normal;
   font-display: swap;
 }
@@ -37,7 +37,8 @@
   --line: #444;
   --gutter: 2.3%;
   --header-height: 60px;
-  --font-body: "CommitMono", monospace;
+  --font-body: "UniversNextProCondensed", sans-serif;
+  --font-size-body: 13px;
   --font-h2: "Future", sans-serif;
   --font-menu: "Future", sans-serif;
   --title-color: #ccc;
