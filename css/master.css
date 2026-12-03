@@ -1562,4 +1562,34 @@ body,
 .menu3-bio {
   text-align: justify;
 }
-    
+
+/* ==================================================
+   SUKKUBE — FLUID CURSOR BACKGROUND
+   ================================================== */
+
+#cursor-fluid {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.85;
+  mix-blend-mode: screen;
+}
+
+/* Le contenu reste au-dessus de l'animation */
+
+.menu,
+.layout-columns {
+  position: relative;
+  z-index: 1;
+}
+
+/* Pas d'animation inutile sur les appareils tactiles */
+
+@media (hover: none) {
+  #cursor-fluid {
+    display: none;
+  }
+}
