@@ -8,8 +8,8 @@
    ========================================================== */
 
 @font-face {
-  font-family: "UniversNextProCondensed", sans-serif;
-  src: url("../fonts/UniversNextProCondensed.ttf") format("opentype");
+  font-family: "UniversNextProCondensed";
+  src: url("../fonts/UniversNextProCondensed.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -38,6 +38,7 @@
   --gutter: 2.3%;
   --header-height: 60px;
   --font-body: "UniversNextProCondensed", sans-serif;
+  --font-size-body: 13px;
   --font-h2: "Future", sans-serif;
   --font-menu: "Future", sans-serif;
   --title-color: #ccc;
@@ -62,10 +63,11 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
-  font-size: 13px;
+  font-size: var(--font-size-body);
   line-height: 1.5;
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: hidden;  
+
 }
 
 img,
@@ -290,6 +292,7 @@ h6 {
 /* Colonne gauche */
 
 .menu2 {
+  font-size: 13px;
   grid-column: 1;
   grid-row: 1;
   width: 100%;
@@ -299,6 +302,7 @@ h6 {
 /* Colonne centrale */
 
 .main {
+  font-size: 13px;
   grid-column: 2;
   grid-row: 1;
   width: 100%;
@@ -309,6 +313,7 @@ h6 {
 /* Colonne droite */
 
 .menu3 {
+  font-size: 13px;
   grid-column: 3;
   grid-row: 1;
   width: 100%;
@@ -720,6 +725,7 @@ em {
 
 .musicworks-page .album {
   display: block;
+  font-size: 13px;
   width: 100%;
   min-width: 0;
   margin: 0;
@@ -1561,4 +1567,116 @@ body,
 .menu2,
 .menu3-bio {
   text-align: justify;
+}
+
+
+/* ==========================================================
+   SUKKUBE — UNIFORMISATION TYPOGRAPHIQUE
+   UniversNextProCondensed : 13px
+   Future : conservée
+   Mise en page et dimensions : inchangées
+   ========================================================== */
+
+/* Typographie générale */
+
+body {
+  font-family: var(--font-body);
+  font-size: 13px;
+}
+
+/* Titres : Future conservée, taille uniformisée */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: 13px !important;
+}
+
+/* Menu principal */
+
+.menu,
+.menu > a {
+  font-size: 13px !important;
+}
+
+/* Colonnes */
+
+.menu2,
+.main,
+.menu3,
+.menu2 p,
+.main p,
+.menu3 p,
+.menu2 a,
+.main a,
+.menu3 a,
+.menu3-bio {
+  font-size: 13px;
+}
+
+/* Bouton Booking */
+
+.sukkube-booking-button {
+  font-size: 13px;
+}
+
+/* Playlist SoundCloud */
+
+.track,
+.loading {
+  font-size: 13px;
+}
+
+/* Releases */
+
+.album-page .album h2,
+.album-page .album-heading h2,
+.album-page .album p,
+.album-page .album p.album-info,
+.album-page:not(.musicworks-page) .album-heading h2,
+.album-page:not(.musicworks-page) .album-details .album-info {
+  font-size: 13px !important;
+}
+
+/* Music Works */
+
+.musicworks-page .album,
+.musicworks-page .album h2,
+.musicworks-page .album p,
+.musicworks-page .album p.album-info {
+  font-size: 13px !important;
+}
+
+/* Newsletter */
+
+.home-popup,
+.popup-content h2,
+.popup-content p,
+.newsletter-form input,
+.newsletter-form button,
+.popup-small {
+  font-size: 13px !important;
+}
+
+/* Pied de page */
+
+.site-footer {
+  font-size: 13px;
+}
+
+/* Les boutons graphiques gardent leur taille */
+
+.album-toggle {
+  font-size: 16px;
+}
+
+.album-page:not(.musicworks-page) .album-toggle {
+  font-size: 15px;
+}
+
+.popup-close {
+  font-size: 22px;
 }
