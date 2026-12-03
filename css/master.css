@@ -1549,8 +1549,10 @@ body,
   cursor: pointer;
 }
 
-.popup-close:hover {
-  color: #a64dff;
+.popup-close:hover,
+.popup-close:active,
+.popup-close:focus-visible {
+  color: var(--accent);
 }
 
 /* Mobile */
