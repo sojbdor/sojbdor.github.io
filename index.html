@@ -370,6 +370,32 @@
   </div>
     
   <!-- SCRIPTS -->
+
+<script>
+    document.querySelectorAll('.album-toggle').forEach(button => {
+
+      button.addEventListener('click', () => {
+
+        const album = button.closest('.album');
+        const details = album.querySelector('.album-details');
+
+        const isOpen = button.getAttribute('aria-expanded') === 'true';
+
+        button.setAttribute('aria-expanded', String(!isOpen));
+
+        button.textContent = isOpen ? '+' : '−';
+
+        button.setAttribute(
+          'aria-label',
+          isOpen ? 'Afficher les informations' : 'Masquer les informations'
+        );
+
+        details.hidden = isOpen;
+
+      });
+
+    });
+  </script>
   
 <script src="https://w.soundcloud.com/player/api.js"></script>
 <script src="../js/player.js" defer></script>
