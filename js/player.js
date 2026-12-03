@@ -247,43 +247,169 @@
   });
 })();
 
+/* ==========================================================
+   SUKKUBE — FLUID MOUSE COLOR EFFECT
+   ========================================================== */
 
+(function () {
+  "use strict";
 
-/* ==================================================
-   SUKKUBE — ALBUM DETAILS TOGGLE
-   ================================================== */
+  // Vérifie que l'appareil possède une souris
+  if (window.matchMedia("(hover: none), (pointer: coarse)").matches) {
+    return;
+  }
 
-document.addEventListener("DOMContentLoaded", function () {
+  // Évite de créer plusieurs canvas
+  if (document.getElementById("sukkube-cursor-effect")) {
+    return;
+  }
 
-  document.querySelectorAll(".album-toggle").forEach(button => {
+  // Création du canvas
+  const canvas = document.createElement("canvas");
+  canvas.id = "sukkube-cursor-effect";
+  canvas.setAttribute("aria-hidden", "true");
 
-    button.addEventListener("click", () => {
+  document.body.appendChild(canvas);
 
-      const album = button.closest(".album");
-      const details = album.querySelector(".album-details");
+  const ctx = canvas.getContext("2d");
 
-      if (!details) return;
+  if (!ctx) {
+    canvas.remove();
+    return;
+  }
 
-      const isOpen = button.getAttribute("aria-expanded") === "true";
+  let width = 0;
+  let height = 0;
+  let dpr = 1;
+  let time = 0;
+  let opacity = 0;
 
-      button.setAttribute("aria-expanded", String(!isOpen));
+  const mouse = {
+    x: window.innerWidth / 2,
+    y: window.innerHeight / 2,
+    targetX: window.innerWidth / 2,
+    targetY: window.innerHeight / 2,
+    active: false
+  };
 
-      button.textContent = isOpen ? "+" : "−";
+  // Adaptation à la taille de l'écran
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-      button.setAttribute(
-        "aria-label",
-        isOpen ? "Afficher les informations" : "Masquer les informations"
-      );
+    width = window.innerWidth;
+    height = window.innerHeight;
 
-      details.hidden = isOpen;
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
 
-    });
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
 
+  window.addEventListener("resize", resize);
+
+  // Détection de la souris
+  window.addEventListener("pointermove", function (event) {
+    if (event.pointerType !== "mouse") return;
+
+    mouse.targetX = event.clientX;
+    mouse.targetY = event.clientY;
+    mouse.active = true;
   });
 
-});
+  window.addEventListener("blur", function () {
+    mouse.active = false;
+  });
 
+  document.addEventListener("mouseleave", function () {
+    mouse.active = false;
+  });
+
+  // Dessin d'un halo coloré
+  function drawBlob(x, y, radius, color) {
+    const gradient = ctx.createRadialGradient(
+      x, y, 0,
+      x, y, radius
+    );
+
+    gradient.addColorStop(0, color);
+    gradient.addColorStop(0.25, color.replace("ALPHA", "0.12"));
+    gradient.addColorStop(0.6, color.replace("ALPHA", "0.035"));
+    gradient.addColorStop(1, "rgba(0,0,0,0)");
+
+    ctx.fillStyle = gradient;
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Animation
+  function animate() {
+    ctx.clearRect(0, 0, width, height);
+
+    // Inertie du mouvement
+    mouse.x += (mouse.targetX - mouse.x) * 0.055;
+    mouse.y += (mouse.targetY - mouse.y) * 0.055;
+
+    // Apparition et disparition progressive
+    opacity += ((mouse.active ? 1 : 0) - opacity) * 0.035;
+
+    time += 0.012;
+
+    const x = mouse.x;
+    const y = mouse.y;
+
+    const radius = Math.min(width, height) * 0.55;
+
+    ctx.globalAlpha = opacity;
+    ctx.globalCompositeOperation = "screen";
+
+    // Bleu électrique
+    drawBlob(
+      x + Math.sin(time) * 65,
+      y + Math.cos(time * 0.8) * 55,
+      radius,
+      "rgba(20, 55, 255, ALPHA)"
+    );
+
+    // Violet
+    drawBlob(
+      x - 95 + Math.cos(time * 0.7) * 80,
+      y + 75 + Math.sin(time) * 65,
+      radius * 0.9,
+      "rgba(135, 20, 255, ALPHA)"
+    );
+
+    // Magenta
+    drawBlob(
+      x + 110 + Math.sin(time * 0.6) * 75,
+      y - 70 + Math.cos(time * 0.9) * 70,
+      radius * 0.75,
+      "rgba(255, 15, 110, ALPHA)"
+    );
+
+    // Cyan
+    drawBlob(
+      x + Math.cos(time * 0.8) * 130,
+      y + Math.sin(time * 0.5) * 100,
+      radius * 0.65,
+      "rgba(0, 190, 255, ALPHA)"
+    );
+
+    // Halo central
+    drawBlob(
+      x,
+      y,
+      radius * 0.45,
+      "rgba(90, 50, 255, ALPHA)"
+    );
+
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = "source-over";
+
+    requestAnimationFrame(animate);
+  }
+
+  resize();
   animate();
 
 })();
-
