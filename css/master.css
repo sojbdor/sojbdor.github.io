@@ -1461,7 +1461,7 @@ body,
   border: 1px solid #444;
   font-family: var(--font-body);
   font-size: 13px;
-  line-height: 1.6;
+  line-height: 1.4;
   text-align: center;
 }
 
@@ -1475,11 +1475,16 @@ body,
   font-style: italic;
   font-weight: 300;
   letter-spacing: 0.08em;
-  margin-bottom: 22px;
+  margin-bottom: 12px;
 }
 
 .popup-content p {
-  margin-bottom: 22px;
+  margin: 0 0 12px;}
+
+.popup-small {
+  font-size: 10px;
+  color: #777;
+  margin: 12px 0 0;
 }
 
 /* Formulaire */
