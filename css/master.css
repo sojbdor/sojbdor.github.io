@@ -1552,4 +1552,10 @@ body,
   color: #888;
 }
 
+.album-details,
+.album-info,
+.menu2,
+.menu3-bio {
+  text-align: justify;
+}
     
