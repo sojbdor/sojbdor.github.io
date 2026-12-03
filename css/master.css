@@ -32,7 +32,7 @@
   --bg: #060606;
   --text: #ccc;
   --white: #fff;
-  --accent: #a64dff;
+  --accent: #8B0000
   --muted: #777;
   --line: #444;
   --gutter: 2.3%;
@@ -1486,7 +1486,7 @@ body,
 }
 
 .newsletter-form input:focus {
-  border-color: #a64dff;
+  border-color: #8B0000;
 }
 
 .newsletter-form input::placeholder {
@@ -1498,7 +1498,7 @@ body,
 .newsletter-form button {
   padding: 12px;
   background: transparent;
-  border: 1px solid #a64dff;
+  border: 1px solid #8B0000;
   color: #ccc;
   font-family: var(--font-body);
   font-size: 12px;
@@ -1508,7 +1508,7 @@ body,
 
 .newsletter-form button:hover {
   background: #a64dff;
-  color: #fff;
+  color: #8B0000
 }
 
 /* Petite mention */
