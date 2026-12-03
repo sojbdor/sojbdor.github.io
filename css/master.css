@@ -1542,17 +1542,37 @@ body,
   position: absolute;
   top: 10px;
   right: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
   background: transparent;
   border: none;
   color: #999;
   font-size: 22px;
+  line-height: 1;
   cursor: pointer;
 }
 
-.popup-close:hover,
-.popup-close:active,
+.popup-close:focus {
+  outline: none;
+}
+
 .popup-close:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 0;
+}
+
+.popup-close:active {
   color: var(--accent);
+}
+
+@media (hover: hover) {
+  .popup-close:hover {
+    color: var(--accent);
+  }
 }
 
 /* Mobile */
@@ -1731,15 +1751,15 @@ body,
 
 /* Pied de page de l'accueil : un seul visible selon l'écran */
 .footer-mobile {
-  display: none;
+  display: none !important;
 }
 
-@media (max-width: 700px) {
-  .main .site-footer {
-    display: none;
+@media (max-width: 768px) {
+  .footer-desktop {
+    display: none !important;
   }
 
   .footer-mobile {
-    display: block;
+    display: block !important;
   }
 }
