@@ -249,10 +249,10 @@
 
 
 
+
 /* ==================================================
-   SUKKUBE — FLUID COLOR MOUSE EFFECT
-   Electric blue / Violet / Magenta / Cyan
-   Optimized Canvas animation
+   SUKKUBE — ABSTRACT FLUID CURSOR
+   Organic ink / Deep blue / Cyan / Subtle violet
    ================================================== */
 
 (function () {
@@ -271,12 +271,9 @@
   const canvas = document.createElement("canvas");
   canvas.id = "sukkube-cursor-effect";
   canvas.setAttribute("aria-hidden", "true");
-
   document.body.appendChild(canvas);
 
-  const ctx = canvas.getContext("2d", {
-    alpha: true
-  });
+  const ctx = canvas.getContext("2d", { alpha: true });
 
   if (!ctx) {
     canvas.remove();
@@ -298,6 +295,14 @@
     targetY: window.innerHeight / 2,
     active: false
   };
+
+  // Plusieurs points pour créer une traînée organique
+  const trail = Array.from({ length: 8 }, function () {
+    return {
+      x: mouse.x,
+      y: mouse.y
+    };
+  });
 
   /* ------------------------------------------
      DIMENSIONS
@@ -323,7 +328,7 @@
   });
 
   /* ------------------------------------------
-     MOUVEMENT DE LA SOURIS
+     SOURIS
      ------------------------------------------ */
 
   window.addEventListener("pointermove", function (event) {
@@ -347,9 +352,7 @@
   });
 
   window.addEventListener("focus", function () {
-    if (!document.hidden) {
-      startAnimation();
-    }
+    if (!document.hidden) startAnimation();
   });
 
   document.addEventListener("visibilitychange", function () {
@@ -363,44 +366,51 @@
   });
 
   /* ------------------------------------------
-     HALO LIQUIDE
+     MATIÈRE ORGANIQUE
      ------------------------------------------ */
 
-  function drawBlob(x, y, radius, rgb, intensity) {
+  function drawInk(x, y, radius, color, intensity, scaleX, scaleY, angle) {
+    ctx.save();
+
+    ctx.translate(x, y);
+    ctx.rotate(angle);
+    ctx.scale(scaleX, scaleY);
+
     const gradient = ctx.createRadialGradient(
-      x, y, 0,
-      x, y, radius
+      0, 0, 0,
+      0, 0, radius
     );
 
     gradient.addColorStop(
       0,
-      "rgba(" + rgb + "," + intensity + ")"
+      "rgba(" + color + "," + intensity + ")"
     );
 
     gradient.addColorStop(
-      0.22,
-      "rgba(" + rgb + "," + (intensity * 0.55) + ")"
+      0.28,
+      "rgba(" + color + "," + (intensity * 0.65) + ")"
     );
 
     gradient.addColorStop(
-      0.55,
-      "rgba(" + rgb + "," + (intensity * 0.15) + ")"
+      0.62,
+      "rgba(" + color + "," + (intensity * 0.18) + ")"
     );
 
     gradient.addColorStop(
       1,
-      "rgba(" + rgb + ",0)"
+      "rgba(" + color + ",0)"
     );
 
     ctx.fillStyle = gradient;
-
     ctx.beginPath();
-    ctx.arc(x, y, radius, 0, Math.PI * 2);
+    ctx.arc(0, 0, radius, 0, Math.PI * 2);
     ctx.fill();
+
+    ctx.restore();
   }
 
   /* ------------------------------------------
-     ANIMATION
+     ANIMATION FLUIDE
      ------------------------------------------ */
 
   function animate() {
@@ -410,72 +420,85 @@
 
     ctx.clearRect(0, 0, width, height);
 
-    // Mouvement fluide avec inertie
-    mouse.x += (mouse.targetX - mouse.x) * 0.065;
-    mouse.y += (mouse.targetY - mouse.y) * 0.065;
+    // Inertie du curseur
+    mouse.x += (mouse.targetX - mouse.x) * 0.045;
+    mouse.y += (mouse.targetY - mouse.y) * 0.045;
 
-    // Apparition / disparition progressive
-    opacity += ((mouse.active ? 1 : 0) - opacity) * 0.045;
+    // Suivi progressif des points de matière
+    trail[0].x += (mouse.x - trail[0].x) * 0.16;
+    trail[0].y += (mouse.y - trail[0].y) * 0.16;
 
-    time += 0.012;
+    for (let i = 1; i < trail.length; i++) {
+      trail[i].x += (trail[i - 1].x - trail[i].x) * 0.13;
+      trail[i].y += (trail[i - 1].y - trail[i].y) * 0.13;
+    }
 
-    const x = mouse.x;
-    const y = mouse.y;
+    // Apparition et disparition douces
+    opacity += ((mouse.active ? 1 : 0) - opacity) * 0.035;
 
-    const baseRadius = Math.min(width, height) * 0.42;
+    time += 0.008;
+
+    const radius = Math.min(width, height) * 0.29;
 
     ctx.globalCompositeOperation = "screen";
     ctx.globalAlpha = opacity;
 
-    // BLEU ÉLECTRIQUE
-    drawBlob(
-      x + Math.sin(time) * 65,
-      y + Math.cos(time * 0.8) * 55,
-      baseRadius,
-      "20,55,255",
-      0.16
+    // Traînée d'encre bleue
+    trail.forEach(function (point, index) {
+      const fade = 1 - index / trail.length;
+
+      drawInk(
+        point.x,
+        point.y,
+        radius * (0.72 + fade * 0.22),
+        "15,65,220",
+        0.075 * fade,
+        1.35 + Math.sin(time + index) * 0.12,
+        0.78 + Math.cos(time * 0.8 + index) * 0.12,
+        Math.sin(time + index * 0.3) * 0.35
+      );
+    });
+
+    // Nappe cyan, légèrement décalée
+    drawInk(
+      mouse.x + Math.sin(time * 0.7) * 75,
+      mouse.y + Math.cos(time * 0.6) * 55,
+      radius * 0.9,
+      "0,170,210",
+      0.075,
+      1.55,
+      0.72,
+      Math.sin(time) * 0.4
     );
 
-    // VIOLET
-    drawBlob(
-      x - 95 + Math.cos(time * 0.7) * 80,
-      y + 75 + Math.sin(time) * 65,
-      baseRadius * 0.85,
-      "135,20,255",
-      0.13
+    // Profondeur violette très discrète
+    drawInk(
+      mouse.x - 65 + Math.cos(time * 0.5) * 45,
+      mouse.y + 45 + Math.sin(time * 0.7) * 55,
+      radius * 0.82,
+      "95,55,190",
+      0.045,
+      1.3,
+      0.85,
+      -0.3
     );
 
-    // MAGENTA
-    drawBlob(
-      x + 110 + Math.sin(time * 0.6) * 75,
-      y - 70 + Math.cos(time * 0.9) * 70,
-      baseRadius * 0.75,
-      "255,15,110",
-      0.10
-    );
-
-    // CYAN
-    drawBlob(
-      x + Math.cos(time * 0.8) * 130,
-      y + Math.sin(time * 0.5) * 100,
-      baseRadius * 0.65,
-      "0,190,255",
-      0.11
-    );
-
-    // HALO CENTRAL
-    drawBlob(
-      x,
-      y,
-      baseRadius * 0.42,
-      "90,50,255",
-      0.15
+    // Noyau bleu profond
+    drawInk(
+      mouse.x,
+      mouse.y,
+      radius * 0.58,
+      "25,85,255",
+      0.065,
+      1.15,
+      0.9,
+      time * 0.15
     );
 
     ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = "source-over";
 
-    // Continuer tant que le halo est visible
+    // Continuer tant que la matière est visible
     if (
       mouse.active ||
       opacity > 0.005 ||
@@ -487,7 +510,7 @@
   }
 
   /* ------------------------------------------
-     GESTION DES ANIMATIONS
+     GESTION DE L'ANIMATION
      ------------------------------------------ */
 
   function startAnimation() {
@@ -508,7 +531,6 @@
      ------------------------------------------ */
 
   resize();
-
   startAnimation();
 
 })();
