@@ -31,6 +31,7 @@
 
   let tracks = [];
   let currentTrack = -1;
+  let isPaused = true;
   let ready = false;
 
   /* ------------------------------------------
@@ -223,6 +224,16 @@ function playTrack(index) {
   });
 
 })();
+
+widget.bind(SC.Widget.Events.PAUSE, function () {
+  isPaused = true;
+  updateActiveTrack();
+});
+
+widget.bind(SC.Widget.Events.PLAY, function () {
+  isPaused = false;
+  updateActiveTrack();
+});
 
 /* ==================================================
    SUKKUBE — NEWSLETTER POPUP
