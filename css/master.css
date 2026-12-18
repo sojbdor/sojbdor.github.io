@@ -554,11 +554,10 @@ em {
 
 /* Pochettes */
 
-.album-page .album-cover {
+album-page .album-cover {
   position: relative;
   width: 100%;
-  aspect-ratio: auto;
-  height: auto;
+  aspect-ratio: 1 / 1;
   overflow: hidden;
   filter: grayscale(100%);
   transition: filter 0.4s ease;
