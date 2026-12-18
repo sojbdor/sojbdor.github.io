@@ -1544,27 +1544,54 @@ body,
   position: absolute;
   top: 10px;
   right: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+
   width: 32px;
   height: 32px;
   padding: 0;
-  background: transparent;
+  box-sizing: border-box;
+
+  -webkit-appearance: none;
+  appearance: none;
   border: none;
+  border-radius: 0;
+  background: transparent;
+  -webkit-tap-highlight-color: transparent;
+
   color: #999;
-  font-size: 22px;
-  line-height: 1;
+  font-size: 0;          /* cache le caractère × du HTML */
+  line-height: 0;
   cursor: pointer;
 }
 
+/* Les deux branches de la croix, dessinées en CSS */
+.popup-close::before,
+.popup-close::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16px;
+  height: 1px;
+  background: currentColor;
+}
+
+.popup-close::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.popup-close::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+/* Le carré bleu */
 .popup-close:focus {
   outline: none;
 }
 
 .popup-close:focus-visible {
-  outline: 1px solid var(--accent);
+  outline: 1px solid var(--accent);   /* bleu #0B2AF4 */
   outline-offset: 0;
+  border-radius: 0;
 }
 
 .popup-close:active {
