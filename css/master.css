@@ -554,7 +554,7 @@ em {
 
 /* Pochettes */
 
-album-page .album-cover {
+.album-page .album-cover {
   position: relative;
   width: 100%;
   aspect-ratio: 1 / 1;
